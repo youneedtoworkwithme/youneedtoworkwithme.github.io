@@ -2,18 +2,753 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F2673A">
 <title>Помічник «Гарячої Точки»</title>
 <meta property="og:title" content="Помічник «Гарячої Точки»">
-<meta property="og:description" content="База знань: доставка, документи, гарантія, КУП, контакти.">
-<meta property="og:image" content="https://hot-point.com.ua/image/hp_logo_ua.svg">
-<link rel="icon" href="https://hot-point.com.ua/image/hp_logo_ua.svg">
-<meta http-equiv="refresh" content="0; url=https://youneedtoworkwithme.github.io/aihotpoint/pomichnyk.html">
-<script>location.replace('https://youneedtoworkwithme.github.io/aihotpoint/pomichnyk.html' + location.search + location.hash);</script>
+<meta property="og:description" content="Відповіді про компанію, доставку, документи, гарантію, КУП і товар — з бази знань «Гарячої Точки».">
+<link rel="icon" href="hp_logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* ══ Помічник «Гарячої Точки» — окремий сайт бази знань ══ */
+:root{--brand:#F2673A;--brand-ink:#B8431C;--on-brand:#fff;--tint:#FFF0EA;--fg:#1F1F1F;--muted:#5F5B57;--soft:#8A8580;--graphite:#2B2B2B;--on-graphite:#fff;
+  --bg:#F4F3F1;--surface:#fff;--sunk:#F4F3F1;--line:#E2DFDB;--line2:#D3CFCA;--warn:#8A5A00;--warn-bg:#FFF4E0;--ok:#1E7A45;--ok-bg:#E9F6EE;
+  --sans:'Open Sans','Segoe UI',Arial,sans-serif;--r:16px;--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.05);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--brand:#FF7A4D;--brand-ink:#FF9B78;--on-brand:#1A0E09;--tint:#3A2118;--fg:#F3F1EF;--muted:#B3AEA9;--soft:#8D8883;--graphite:#E9E5E1;--on-graphite:#161514;
+  --bg:#0F0E0D;--surface:#181716;--sunk:#211F1E;--line:#33302E;--line2:#45413E;--warn:#F0B35A;--warn-bg:#3A2A10;--ok:#4CC382;--ok-bg:#12301F;--shadow:none;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+a{color:var(--brand-ink)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+svg{flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;background:var(--brand-ink);color:var(--on-brand);font-weight:700;font-size:14px}
+.btn:hover{background:var(--brand)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn2{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:13.5px;white-space:nowrap}
+.btn2:hover{border-color:var(--brand);color:var(--brand-ink)}
+.btn2 svg{width:17px;height:17px}
+.ico{width:38px;height:38px;display:inline-grid;place-items:center;border-radius:11px;border:1px solid var(--line);background:var(--surface)}
+.ico:hover{border-color:var(--brand);color:var(--brand-ink)}
+.ico svg{width:19px;height:19px}
+.small{font-size:12.5px;color:var(--muted)}
+
+/* ── шапка ── */
+.top{flex:none;height:62px;display:flex;align-items:center;gap:12px;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left));background:var(--surface);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.top:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--brand),#E0461A 60%,transparent)}
+.top .logo img{height:28px;display:block}
+.top .name{display:flex;flex-direction:column;line-height:1.15;padding-left:12px;border-left:1px solid var(--line)}
+.top .name b{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.top .name small{font-size:11.5px;color:var(--muted);font-weight:600}
+.top .sp{flex:1}
+.me{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 6px 0 4px;border-radius:12px}
+.me:hover{background:var(--sunk)}
+.me .av{width:32px;height:32px;border-radius:10px;background:var(--tint);color:var(--brand-ink);display:grid;place-items:center;font-weight:800;font-size:12.5px}
+.me .who{display:flex;flex-direction:column;line-height:1.2;text-align:left}
+.me .who b{font-size:13px;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me .who i{font-style:normal;font-size:11.5px;color:var(--muted)}
+#navBtn{display:none}
+@media (max-width:900px){#navBtn{display:inline-grid}.top .name small{display:none}}
+@media (max-width:380px){.top .name{display:none}}
+@media (max-width:560px){.top{height:56px;gap:8px}.top .logo img{height:22px}.top .name{padding-left:9px}.top .name b{font-size:14.5px}.me .who{display:none}#newBtn .lbl{display:none}#newBtn{padding:0 11px}}
+
+/* ── каркас ── */
+.app{flex:1;min-height:0;display:grid;grid-template-columns:286px minmax(0,1fr);max-width:1320px;width:100%;margin:0 auto}
+@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr)}}
+
+/* ── ліва панель: розділи ── */
+.nav{min-height:0;overflow:auto;padding:16px 12px 16px max(14px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line)}
+.nav .find{position:relative;margin:0 2px 10px}
+.nav .find input{width:100%;height:40px;font:inherit;font-size:14px;padding:0 12px 0 36px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg)}
+.nav .find input:focus{outline:none;border-color:var(--brand)}
+.nav .find svg{position:absolute;left:11px;top:11px;width:18px;height:18px;color:var(--soft)}
+.nav h6{margin:12px 10px 4px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.ni{display:flex;align-items:center;gap:11px;width:100%;padding:8px 10px;border-radius:11px;text-align:left;font-size:14px;font-weight:600}
+.ni:hover{background:var(--surface)}
+.ni.on{background:var(--surface);box-shadow:var(--shadow);color:var(--brand-ink)}
+.ni .ic{flex:none;width:30px;height:30px;border-radius:9px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--brand-ink)}
+.ni.on .ic{background:var(--tint);border-color:transparent}
+.ni .ic svg{width:16px;height:16px}
+.ni>span:not(.ic){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ni em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--soft);background:var(--sunk);border-radius:999px;padding:1px 8px}
+.nav .help{margin-top:auto;padding:14px;border-radius:14px;background:var(--surface);border:1px dashed var(--line2);font-size:13px;line-height:1.45}
+.nav .help b{display:flex;align-items:center;gap:7px;font-size:13px;margin-bottom:3px}
+.nav .help b svg{width:16px;height:16px;color:var(--brand-ink)}
+.nav .links{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.nav .links a{font-size:12.5px;font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:5px 9px;color:var(--fg)}
+.nav .links a:hover{border-color:var(--brand);color:var(--brand-ink)}
+@media (max-width:900px){
+  .nav{position:fixed;z-index:30;left:0;top:0;bottom:0;width:min(320px,88vw);background:var(--bg);border-right:1px solid var(--line);transform:translateX(-102%);transition:transform .22s ease;padding-top:calc(16px + env(safe-area-inset-top))}
+  .nav.open{transform:none;box-shadow:0 0 60px rgba(0,0,0,.25)}
+  .scrim{position:fixed;inset:0;z-index:29;background:rgba(20,20,20,.35)}
+}
+
+/* ── головна колонка ── */
+.main{min-height:0;display:flex;flex-direction:column}
+.view{flex:1;min-height:0;overflow:auto;scroll-behavior:smooth}
+.col{max-width:820px;margin:0 auto;padding:26px 24px 18px}
+@media (max-width:560px){.col{padding:16px 12px 12px}}
+
+/* привітання */
+.hello h1{margin:4px 0 6px;font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.hello h1 i{font-style:normal;color:var(--brand)}
+.hello>p{margin:0 0 20px;color:var(--muted);font-size:15px;max-width:640px}
+@media (max-width:560px){.hello h1{font-size:23px}}
+.sec-t{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:24px 0 10px}
+.sec-t b{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.sec-t button{font-size:13px;font-weight:700;color:var(--brand-ink)}
+.pop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.pop{grid-template-columns:1fr}}
+.qcard{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);transition:border-color .15s,transform .15s,box-shadow .15s}
+.qcard:hover{border-color:var(--brand);transform:translateY(-1px);box-shadow:var(--shadow)}
+.qcard .ti{width:34px;height:34px;border-radius:10px;background:var(--tint);color:var(--brand-ink);display:grid;place-items:center}
+.qcard .ti svg{width:18px;height:18px}
+.qcard small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:1px}
+.qcard span{display:block;font-size:14px;line-height:1.4;font-weight:600}
+.topics{display:flex;flex-direction:column;gap:10px}
+.tp{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.tp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px;font-weight:700;font-size:14.5px}
+.tp>summary::-webkit-details-marker{display:none}
+.tp>summary .ic{width:32px;height:32px;border-radius:10px;background:var(--tint);color:var(--brand-ink);display:grid;place-items:center}
+.tp>summary .ic svg{width:17px;height:17px}
+.tp>summary em{margin-left:auto;font-style:normal;font-size:12px;color:var(--soft);font-weight:700}
+.tp>summary .car{width:18px;height:18px;color:var(--soft);transition:transform .2s}
+.tp[open]>summary .car{transform:rotate(180deg)}
+.tp .qs{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 14px}
+.chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--sunk);font-size:13.5px;text-align:left;line-height:1.3}
+.chip:hover{border-color:var(--brand);color:var(--brand-ink);background:var(--surface)}
+
+/* розділ (питання-відповіді без ШІ) */
+.sh{display:flex;align-items:center;gap:14px;margin:4px 0 18px}
+.sh .ic{width:46px;height:46px;border-radius:14px;background:var(--tint);color:var(--brand-ink);display:grid;place-items:center}
+.sh .ic svg{width:24px;height:24px}
+.sh h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.sh p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.faq{display:flex;flex-direction:column;gap:10px}
+.fq{border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.fq>summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:12px;padding:14px 16px;font-weight:700;font-size:15px;line-height:1.4}
+.fq>summary::-webkit-details-marker{display:none}
+.fq>summary .q{width:24px;height:24px;flex:none;border-radius:8px;background:var(--tint);color:var(--brand-ink);display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px}
+.fq>summary .tt{flex:1;min-width:0}
+.fq>summary .tt small{display:block;font-weight:600;font-size:12.5px;color:var(--soft);margin-top:2px}
+.fq>summary .car{width:18px;height:18px;color:var(--soft);margin-top:3px;transition:transform .2s}
+.fq[open]>summary .car{transform:rotate(180deg)}
+.fq .ans{padding:0 16px 14px 52px}
+@media (max-width:560px){.fq .ans{padding:0 14px 14px}}
+.fq .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--soft)}
+.fq .meta .sp{flex:1}
+.tag{display:inline-flex;align-items:center;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:2px 7px;background:var(--sunk);color:var(--muted)}
+.tag.staff{background:var(--graphite);color:var(--on-graphite)}
+.lnk{font-size:12.5px;font-weight:700;color:var(--brand-ink);display:inline-flex;align-items:center;gap:5px}
+.lnk svg{width:15px;height:15px}
+
+/* текст відповіді */
+.txt{font-size:14.5px;line-height:1.62;overflow-wrap:anywhere}
+.txt p{margin:5px 0}.txt ul,.txt ol{margin:5px 0 5px 20px;padding:0}.txt li{margin:3px 0}
+.txt h4{font-size:14.5px;margin:12px 0 4px}
+.txt code{background:var(--sunk);border-radius:5px;padding:0 4px;font-size:13px}
+.txt .todo{background:var(--warn-bg);color:var(--warn);border-radius:6px;padding:0 4px}
+.kb-cite{display:inline-grid;place-items:center;min-width:19px;height:19px;font-size:11px;font-weight:800;border-radius:999px;background:var(--brand);color:var(--on-brand);padding:0 5px;margin:0 2px;vertical-align:1px;cursor:pointer}
+.kb-cite.site{background:var(--graphite);color:var(--on-graphite)}
+
+/* чат */
+.feed{display:flex;flex-direction:column;gap:18px}
+.m-me{align-self:flex-end;max-width:80%;background:var(--graphite);color:var(--on-graphite);border-radius:18px 18px 6px 18px;padding:10px 15px;font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m-ai{display:flex;gap:10px;align-items:flex-start}
+.m-ai .av{width:32px;height:32px;flex:none;border-radius:10px;background:linear-gradient(135deg,var(--brand),#E0461A);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800}
+.m-ai .bd{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:6px 18px 18px 18px;padding:13px 16px;box-shadow:var(--shadow)}
+.m-ai.err .bd{border-color:var(--warn);background:var(--warn-bg)}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+.srcs>span{font-size:11px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;align-self:center;margin-right:2px}
+.sc{display:inline-flex;align-items:center;gap:6px;max-width:100%;font-size:12.5px;padding:3px 10px 3px 3px;border:1px solid var(--line);border-radius:999px;background:var(--sunk)}
+.sc:hover{border-color:var(--brand);color:var(--brand-ink)}
+.sc b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:999px;background:var(--brand);color:var(--on-brand);font-size:11px;padding:0 5px}
+.sc em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+.acts{display:flex;flex-wrap:wrap;gap:2px;margin-top:8px}
+.acts button{font-size:12.5px;color:var(--muted);padding:4px 9px;border-radius:8px;display:inline-flex;align-items:center;gap:5px}
+.acts button:hover{background:var(--sunk);color:var(--fg)}
+.acts svg{width:14px;height:14px}
+.route{margin-top:10px;font-size:13px;background:var(--tint);border-radius:11px;padding:9px 12px;display:flex;gap:9px}
+.route svg{width:18px;height:18px;color:var(--brand-ink)}
+.boss{margin-top:11px;display:flex;gap:11px;align-items:flex-start;border-radius:13px;padding:11px 13px;background:var(--warn-bg);color:var(--fg);font-size:13.5px;line-height:1.45}
+.boss svg{width:20px;height:20px;color:var(--warn);margin-top:1px}
+.boss b{display:block;color:var(--warn)}
+.next{margin:-6px 0 0 42px;display:flex;flex-wrap:wrap;gap:7px}
+.next>span{width:100%;font-size:11px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+@media (max-width:560px){.next{margin-left:0}}
+.think{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--muted);font-weight:600}
+.think .sp{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--brand);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tip{margin-top:12px;border-radius:13px;background:var(--tint);padding:11px 13px 10px;position:relative;overflow:hidden}
+.tip .h{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--brand-ink);margin-bottom:4px}
+.tip .h svg{width:15px;height:15px}
+.tip p{margin:0;font-size:14px;line-height:1.55;animation:fin .5s ease}
+.tip .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--brand);opacity:.55;animation:bar linear forwards}
+@keyframes bar{from{width:0}to{width:100%}}
+@keyframes fin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* поле вводу */
+.dock{flex:none;padding:8px 24px max(14px,env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 75%,transparent)}
+.dock>*{max-width:820px;margin-left:auto;margin-right:auto}
+@media (max-width:560px){.dock{padding:6px 10px max(10px,env(safe-area-inset-bottom))}}
+.comp{display:flex;gap:6px;align-items:flex-end;border:1.5px solid var(--line2);border-radius:20px;background:var(--surface);padding:7px 7px 7px 12px;box-shadow:0 6px 22px rgba(0,0,0,.07)}
+.comp:focus-within{border-color:var(--brand)}
+.comp textarea{flex:1;min-width:0;border:0;outline:0;resize:none;font:inherit;font-size:15.5px;line-height:1.45;padding:7px 2px;background:transparent;color:var(--fg);max-height:160px}
+.comp .go{width:42px;height:42px;border-radius:14px;background:var(--brand-ink);color:var(--on-brand);display:grid;place-items:center}
+.comp .go:hover{background:var(--brand)}
+.comp .go svg{width:20px;height:20px}
+.comp .mic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:var(--muted)}
+.comp .mic:hover{background:var(--sunk);color:var(--fg)}
+.comp .mic svg{width:20px;height:20px}
+.mic.rec{color:#fff!important;background:#C62828!important;animation:micp 1s infinite}
+@keyframes micp{50%{opacity:.6}}
+.foot{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:var(--soft);padding-top:7px;text-align:center}
+@media (max-width:560px){.foot .kbd{display:none}}
+
+/* вікна */
+.pop-bg{position:fixed;inset:0;z-index:50;background:rgba(20,20,20,.45);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(2px)}
+.pop-box{background:var(--surface);border-radius:20px;max-width:660px;width:100%;max-height:86%;overflow:auto;padding:18px 20px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.pop-box .hd{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
+.pop-box .hd b{flex:1;font-size:17px;line-height:1.35}
+.pop-box textarea,.pop-box input{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line2);border-radius:12px;background:var(--surface);color:var(--fg)}
+.pop-box textarea{min-height:120px;resize:vertical}
+.pop-box label{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
+.pop-box label input{margin-top:4px}
+.wait{height:100%;display:grid;place-items:center;color:var(--muted)}
+.wait .sp{width:24px;height:24px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--brand);animation:spin .8s linear infinite;margin:0 auto 10px}
+.flash{animation:flash 1.4s ease}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--brand)}100%{box-shadow:0 0 0 0 transparent}}
+</style>
 </head>
-<body style="font-family:'Open Sans',Arial,sans-serif;padding:24px">
-<!-- Коротке постійне посилання. Сам сайт живе в репозиторії aihotpoint і оновлюється там. -->
-<a href="https://youneedtoworkwithme.github.io/aihotpoint/pomichnyk.html">Помічник «Гарячої Точки» →</a>
+<body>
+<header class="top">
+  <button class="ico" id="navBtn" aria-label="Розділи"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="logo" href="https://hot-point.com.ua/" target="_blank" rel="noopener"><img src="hp_logo.svg" alt="Гаряча Точка"></a>
+  <div class="name"><b>Помічник</b><small>база знань для команди і клієнтів</small></div>
+  <span class="sp"></span>
+  <button class="btn2" id="newBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Нове питання</span></button>
+  <button class="me" id="meBtn" hidden title="Акаунт"><span class="av" id="meAv"></span><span class="who"><b id="meN"></b><i id="meR"></i></span></button>
+</header>
+<div class="app">
+  <nav class="nav" id="nav" aria-label="Розділи бази знань"></nav>
+  <div class="main">
+    <div class="view" id="view"><div class="wait"><div><div class="sp"></div>Завантажую помічника…</div></div></div>
+    <div class="dock" id="dock" hidden>
+      <div class="comp"><textarea id="q" rows="1" placeholder="Запитайте своїми словами: доставка, документи, гарантія, товар…"></textarea>
+        <button class="mic" data-mic="q" aria-label="Сказати голосом" title="Сказати голосом"></button>
+        <button class="go" id="go" aria-label="Надіслати"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <div class="foot"><span id="footT">Відповіді — лише з бази знань «Гарячої Точки» · безкоштовно</span><span class="kbd">Enter — надіслати · Shift+Enter — новий рядок</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+// Одне постійне посилання: сторінка сама перевіряє, чи на GitHub не вийшла новіша версія, і тихо перезавантажується. При кожному оновленні міняти APP_VER.
+const APP_VER = '2026-12-01.2';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ls = { get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}, del(k){try{localStorage.removeItem(k)}catch{}} };
+(() => {
+  const ss = { get(k){ try{ return sessionStorage.getItem(k); }catch{ return null; } }, set(k,v){ try{ sessionStorage.setItem(k,v); }catch{} } };
+  if(/[?&]r=\d/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
+  const check = async (force) => { try{
+    const t = await (await fetch(location.pathname + '?nocache=' + Date.now(), {cache:'no-store'})).text();
+    const v = (t.match(/const APP_VER = '([^']+)'/)||[])[1];
+    if(!v || v === APP_VER || ss.get('pmReload') === v) return;
+    const idle = !($('q')?.value || '').trim() && !BUSY;
+    if(force || idle){ ss.set('pmReload', v); location.replace(location.pathname + '?r=' + Date.now() + location.hash); }
+  }catch{} };
+  check(true);
+  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') check(false); });
+  setInterval(() => check(false), 15*60*1000);
+})();
+
+// ── Сервер: Apps Script «Довідник ГТ» читає Google Doc (той самий, що в NotebookLM) і відповідає через безкоштовний Gemini ──
+const KB_GS = 'https://script.google.com/macros/s/AKfycbxNaN8gATHoJ0iMYUpVJCGXRbR8VhsHQHjNlk8zVbOH9S0Uofv8OkLror1IUqu_cF2SvQ/exec';
+const NOTEBOOK_URL = 'https://notebook.google.com/notebook/6a1d17cd-ecaa-490c-b308-5f40dc90fc3a';
+const KB_DOC_URL = 'https://docs.google.com/document/d/1VEr9AJGphtLcesIItjsDHs-f2Rc3oJ9F3kTz9iAb-as/edit';
+const KB_URL = 'kb/hotpoint-kb-public.md', KB_ROUTES = 'kb/dostavka.json';
+// Вхід — спільний список користувачів «Гарячої Точки» (Google Таблиця); реєстрація і перевірка токена — через цей проксі
+const PROXY_URL = 'https://script.google.com/macros/s/AKfycbxUcsHI9dwTH3pIKess3OKjIlpSBeBZxOcV-oZKR-yRBJSfxY_dpDe57JAiqNAwzo4p/exec';
+const S = { me:null };
+let BUSY = false;
+const apiKey = () => (ls.get('hpuser') || {}).token;
+const isClient = () => S.me?.role === 'клієнт';
+const isStaff = () => !!S.me && !isClient();
+const mob = () => matchMedia('(max-width:900px)').matches;
+async function proxyCall(payload){ const res = await fetch(PROXY_URL, {method:'POST', body:JSON.stringify(payload)}); return res.json(); }
+const API = async (action, data = {}) => {
+  const w = await proxyCall({ token:apiKey(), action, ...data });
+  if(w.status === 401){ ls.del('hpuser'); gate('register'); throw new Error('Потрібен вхід.'); }
+  if(w.status === 403){ gate('closed'); throw new Error('Доступ закрито.'); }
+  if(w.status !== 200) throw new Error(w.data?.error?.message || `помилка ${w.status}`);
+  return w.data;
+};
+
+// ── База знань: розбір карток, пошук, маршрути ДЦ, показ тексту ──
+const KB = { cards:null, zones:null, ver:'', loading:null };
+const DAY_UA = ['пн','вт','ср','чт','пт','сб','нд'], DAY_FULL = ['понеділок','вівторок','середа','четвер','пʼятниця','субота','неділя'];
+
+// ── Нормалізація: однаково для укр. і рос. написання (видаткова ≈ видаткову, гарантия ≈ гарантія) ──
+const TR = {'и':'i','і':'i','ы':'i','ї':'i','й':'i','е':'e','є':'e','э':'e','ё':'e','а':'a','о':'o','у':'u','ю':'iu','я':'ia','г':'h','ґ':'g','х':'h','б':'b','в':'v','д':'d','ж':'zh','з':'z','к':'k','л':'l','м':'m','н':'n','п':'p','р':'r','с':'s','т':'t','ф':'f','ц':'c','ч':'ch','ш':'sh','щ':'sh','ъ':'','ь':''};
+const tr = s => String(s).toLowerCase().replace(/[ʼ'’`*]/g, '').replace(/[а-яіїєґёъыэ]/g, c => TR[c] ?? c);
+const skel = s => tr(s).replace(/[^a-z0-9 ]/g, ' ').replace(/o/g, 'a').replace(/e/g, 'i').replace(/(.)\1+/g, '$1').replace(/(ai|ia|ii|iai)(?=\s|$)/g, 'a').replace(/\s+/g, ' ').trim();
+const STOP = new Set('як що де до на в у і й та чи а з за по про від для це мені нам нас вам треба потрібно можна якщо коли який яка яке які кого кому хто чого чому або ще вже тут там його її їх мій моя наш наша ви ми я він вона буде було бути есть є как что где для это мне если когда какой какая кто или уже'.split(' '));
+const SYN = [['видатк','накладн'],['накладн','видатк'],['расходн','видатк накладн'],['рту','видатк накладн'],['возврат','поверн'],['поверн','возврат'],
+  ['брак','гаранті сервіс'],['поломк','гаранті брак'],['ремонт','сервіс гаранті'],['не працює','гаранті брак'],['безнал','безготівк'],['ндс','пдв'],['пдв','безготівк'],
+  ['счет','рахунок'],['отсрочк','відтермін'],['відстроч','відтермін'],['наличи','наявн'],['остат','залишк'],['залишк','наявн'],['график','графік'],
+  ['працюєте','графік'],['татр','tatra'],['термоджет','termojet'],['грундфос','grundfos'],['віло','wilo'],['вило','wilo'],['водолей','vodoley'],['адрес','адреса'],
+  ['телефон','контакти'],['кешбек','бонуси'],['відео','навчання'],['обучени','навчання']];
+function toks(s){
+  let low = ' ' + String(s || '').toLowerCase().replace(/[ʼ'’`]/g, '') + ' ';
+  for(const [a, b] of SYN) if(low.includes(a)) low += ' ' + b;
+  return low.split(/[^\p{L}\p{N}]+/u).filter(w => w && !STOP.has(w)).map(w => { const k = skel(w).replace(/ /g, ''); return k.length > 5 ? k.slice(0, 5) : k; }).filter(k => k.length >= 2);
+}
+
+// ── Розбір kb/hotpoint-kb.md: «## Назва», службові рядки «- для:», далі текст ──
+function parseKB(md){
+  md = md.replace(/<!--[\s\S]*?-->/g, '').replace(/\\([\\`*_{}\[\]()#+\-.!>~|:=])/g, '$1').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, (m, t, u) => t === u ? u : t + ' (' + u + ')')
+    .replace(/[ \t]+\n/g, '\n').replace(/\n-\s*\n/g, '\n').replace(/^\*\s/gm, '- ');
+  const out = [];
+  for(const part of md.split(/^##\s+/m).slice(1)){
+    const lines = part.split('\n'), title = lines.shift().trim(), meta = {};
+    while(lines.length && (/^\s*$/.test(lines[0]) || /^\s*[-*]\s*(для|розділ|питання|джерело|оновлено)\s*:/i.test(lines[0]))){
+      const m = lines.shift().replace(/^\s*[-*]\s*/, '').match(/^([^:]+):\s*(.*)$/); if(m) meta[m[1].trim().toLowerCase()] = m[2].trim(); }
+    const text = lines.join('\n').trim();
+    out.push({ id:out.length + 1, title, text, aud:/персонал|staff/i.test(meta['для'] || '') ? 'staff' : 'all', sec:meta['розділ'] || 'Інше',
+      qs:meta['питання'] || '', src:meta['джерело'] || '', upd:meta['оновлено'] || '', todo:/❓/.test(text) });
+  }
+  return out;
+}
+function index(cards){
+  const df = new Map();
+  for(const c of cards){
+    const tf = new Map(), add = (s, w) => { for(const t of toks(s)) tf.set(t, (tf.get(t) || 0) + w); };
+    add(c.title, 3); add(c.qs, 3); add(c.sec, 1); add(c.text, 1);
+    c.tf = tf; c.len = [...tf.values()].reduce((a, b) => a + b, 0);
+    for(const t of tf.keys()) df.set(t, (df.get(t) || 0) + 1);
+  }
+  KB.df = df; KB.avg = cards.reduce((a, c) => a + c.len, 0) / (cards.length || 1);
+}
+async function kbLoad(){
+  if(KB.cards) return KB;
+  return KB.loading ||= (async () => {
+    const v = typeof APP_VER !== 'undefined' ? APP_VER : Date.now();
+    const fromGit = () => fetch(KB_URL + '?v=' + v, {cache:'no-cache'}).then(r => r.ok ? r.text() : Promise.reject(new Error('Довідник не завантажився')));
+    const fromDoc = () => fetch(KB_GS, { method:'POST', body:JSON.stringify({ action:'kb', token:apiKey() }) }).then(r => r.json()).then(j => j.ok && j.md ? (KB.src = 'doc', j.md) : fromGit()).catch(fromGit);
+    const [md, rt] = await Promise.all([KB_GS ? fromDoc() : fromGit(),
+      fetch(KB_ROUTES + '?v=' + v, {cache:'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null)]);
+    KB.cards = parseKB(md); KB.ver = String(md.length) + ':' + v; index(KB.cards);
+    if(rt){ KB.zones = rt.zones; KB.routesUpd = rt.updated; KB.zskel = Object.keys(rt.zones).map(z => [z, skel(z)]); }
+    return KB;
+  })().catch(e => { KB.loading = null; throw e; });
+}
+const visible = () => KB.cards.filter(c => c.aud === 'all' || (typeof isStaff === 'function' && isStaff()));
+function search(q, n = 6){
+  const qt = [...new Set(toks(q))], N = KB.cards.length, k1 = 1.4, b = .6;
+  return visible().map(c => {
+    let s = 0;
+    for(const t of qt){ const tf = c.tf.get(t); if(!tf) continue; const df = KB.df.get(t) || 0;
+      s += Math.log(1 + (N - df + .5) / (df + .5)) * (tf * (k1 + 1)) / (tf + k1 * (1 - b + b * c.len / KB.avg)); }
+    return { c, s };
+  }).filter(x => x.s > 0.8).sort((a, b) => b.s - a.s).filter((x, i, a) => x.s >= a[0].s * .3).slice(0, n);
+}
+
+// ── Маршрути доставки ДЦ: «коли доставка в Самбір» → найближчі дати (без ШІ) ──
+const RENAMES = {'кропивницький':'кировоград','дніпро':'днепропетровск','кам\'янське':'днепродзержинск','шептицький':'червоноград','подільськ':'котовск','звягель':'новоград-волынский',
+  'чорноморськ':'ильичевск','володимир':'владимир-волынский','переяслав':'переяслав-хмельницкий','миколаїв':'николаев','біла церква':'белая церковь','ніжин':'нежин',
+  'кривий ріг':'кривой рог','жовті води':'желтые воды','запоріжжя':'запорожье','одеса':'одесса','харків':'харьков','київ':'киев','рівне':'ровно','луцьк':'луцк',
+  'чернігів':'чернигов','черкаси':'черкассы','суми':'сумы','івано-франківськ':'ивано-франковск','кам\'янець-подільський':'каменец-подольский','самбір':'самбор','стрий':'стрый',
+  'дрогобич':'дрогобыч','жовква':'жолква','яворів':'яворов','радехів':'радехов','золочів':'золочев','перемишляни':'перемышляны','скнилів':'скнилов','брюховичі':'брюховичи','трускавець':'трускавец'};
+const DELIV = /(достав|машин|вивез|вивіз|привез|маршрут|відвантаж|везет|везут|їде\b|поїде|вивоз)/i;
+const PLACE_STOP = /^(коли|доставка|доставку|доставки|доставкою|доставці|доставлять|доставим|машина|машину|машини|буде|будуть|можна|вивезти|вивеземо|вивіз|вивоз|привезти|привезете|привеземо|привезуть|відвантажити|маршрут|маршрути|маршрутом|день|дні|днів|який|яка|яке|які|в|у|на|до|по|із|з|зі|клієнту|клієнт|клієнта|товар|їде|поїде|йде|піде|везе|везуть|когда|доставку|какой|будет|можно|сьогодні|завтра|найближча|найближчий|наступна|область|обл|район|село|місто|смт|м|с)$/i;
+function placeOf(q){
+  const w = String(q).toLowerCase().replace(/[?!.,;:()«»"]/g, ' ').split(/\s+/).filter(Boolean);
+  return w.filter(x => !PLACE_STOP.test(x)).join(' ').trim();
+}
+function dice(a, b){ if(a === b) return 1; if(a.length < 2 || b.length < 2) return 0;
+  const g = s => { const m = new Map(); for(let i = 0; i < s.length - 1; i++){ const x = s.slice(i, i + 2); m.set(x, (m.get(x) || 0) + 1); } return m; };
+  const A = g(a), B = g(b); let n = 0; for(const [x, c] of A) n += Math.min(c, B.get(x) || 0); return 2 * n / (a.length + b.length - 2); }
+const ZOBL = /\(.*?\)|львовской обл\S*|львовская обл\S*|львівськ\S* обл\S*|(^|\s)обл\S*|р-[кн]\.?|рынок|ринок|пгт\.?/g;
+const ztag = z => (z.toLowerCase().match(/\(.*?\)|львовской обл|львовская обл/g) || []).join(' ');
+function findZone(place){
+  if(!KB.zones || !place) return [];
+  let p = place.toLowerCase().replace(/[ʼ’]/g, '\'');
+  const wantGT = /(^|\s)(гт|гаряч\S*|горяч\S*|магазин\S*)(\s|$)/.test(p), lviv = /львівськ|львовск|львівщин/.test(p);
+  p = p.replace(/(^|\s)(гт|гаряч\S*|горяч\S*|точк\S*|магазин\S*)(?=\s|$)/g, ' ').replace(/\S+(ська|ській|ської|цька|цькій|цької|ская|ской|щина|щині)(?=\s|$)/g, ' ').replace(ZOBL, ' ').replace(/\s+/g, ' ').trim();
+  for(const [nw, old] of Object.entries(RENAMES)) if(p === nw || p.startsWith(nw + ' ')){ p = old + p.slice(nw.length); break; }
+  if(/^(львів|львов|львові|львове|лвів)$/.test(p)) return [['ГТ Львів', 1]];
+  const sq = skel(p); if(!sq) return [];
+  const out = [];
+  for(const z of Object.keys(KB.zones)){
+    const sz = skel(z.toLowerCase().replace(ZOBL, ' ')); if(!sz) continue;
+    let sc = sq === sz ? 1 : (sz.startsWith(sq + ' ') || sq.startsWith(sz + ' ')) ? .95 : Math.max(dice(sq, sz), Math.max(0, ...sz.split(' ').map(w => dice(sq, w) * .97)));
+    if(z.startsWith('ГТ ') && !wantGT) sc -= .15; if(wantGT && !z.startsWith('ГТ ')) sc -= .1;
+    if(lviv) sc += /львов|львів/i.test(z + ' ' + KB.zones[z].map(r => r[1]).join(' ')) ? .05 : -.15;
+    out.push([z, Math.round(Math.min(sc, 1) * 100) / 100]);
+  }
+  return out.sort((a, b) => b[1] - a[1]).slice(0, 6);
+}
+function kyivToday(){ const s = new Date().toLocaleDateString('en-CA', { timeZone:'Europe/Kyiv' }); const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d, 12)); }
+function when(zone){
+  const t = kyivToday(), wd0 = (t.getUTCDay() + 6) % 7, res = [];
+  for(const [wd, route] of KB.zones[zone] || []){
+    const ahead = (wd - wd0 + 7) % 7, dd = new Date(t.getTime() + ahead * 864e5);
+    res.push({ d:dd, wd, route, today:ahead === 0 });
+    if(ahead === 0) res.push({ d:new Date(t.getTime() + 7 * 864e5), wd, route, today:false });
+  }
+  return res.sort((a, b) => a.d - b.d).slice(0, 6);
+}
+const dm = d => String(d.getUTCDate()).padStart(2, '0') + '.' + String(d.getUTCMonth() + 1).padStart(2, '0');
+function routeAnswer(q){
+  if(!(typeof isStaff === 'function' && isStaff()) || !DELIV.test(q) || !KB.zones) return null;
+  const place = placeOf(q); if(!place) return null;
+  const c = findZone(place); if(!c.length || c[0][1] < .8) return { miss:place, like:c.slice(0, 3).map(x => x[0]) };
+  const best = c[0][1], top = c.filter(x => x[1] >= best - .03).map(x => x[0]);
+  if(best < 1 && top.length > 1) return { ask:top.slice(0, 5) };
+  const same = c.filter(x => x[1] === best).map(x => x[0]);
+  if(same.length > 1 && new Set(same.map(ztag)).size > 1) return { ask:same.slice(0, 5) };
+  const zone = c[0][0], w = when(zone);
+  return { zone, rows:w, text:`${zone}: ` + w.map(x => `${DAY_UA[x.wd]} ${dm(x.d)} (маршрут «${x.route}»)${x.today ? ' — сьогодні, якщо ще встигає на машину' : ''}`).join('; ') };
+}
+
+// ── Показ ──
+function rich(s){
+  const inl = t => esc(t).replace(/\[([^\]]{1,200})\]\((https?:\/\/[^\s)]+)\)/g, (m, x, u) => '\u0001' + encodeURIComponent(u) + '\u0002' + x + '\u0003')
+    .replace(/(https?:\/\/[^\s<\u0001-\u0003]+[^\s<.,;:)!?»\u0001-\u0003])/g, u => `<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 48)}${u.replace(/^https?:\/\/(www\.)?/, '').length > 48 ? '…' : ''}</a>`)
+    .replace(/\u0001([^\u0002]+)\u0002([^\u0003]*)\u0003/g, (m, u, x) => `<a href="${decodeURIComponent(u)}" target="_blank" rel="noopener">${/^https?:/.test(x) ? 'відкрити на сайті ↗' : x}</a>`)
+    .replace(/\[С(\d{1,2})\]/g, '<span class="kb-cite site" title="Сайт hot-point.com.ua">С$1</span>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>').replace(/❓([^.\n]*)/g, '<span class="todo">❓$1</span>').replace(/\[(\d{1,2}(?:\s*,\s*\d{1,2})*)\]/g, (m, g) => g.split(/\s*,\s*/).map(n => `<button class="kb-cite" data-cite="${n}">${n}</button>`).join(''));
+  const out = []; let list = null;
+  for(const ln of String(s).split('\n')){
+    const ul = ln.match(/^\s*[-•*]\s+(.*)/), ol = ln.match(/^\s*\d+[.)]\s+(.*)/);
+    if(ul || ol){ const t = ul ? 'ul' : 'ol'; if(list !== t){ if(list) out.push(`</${list}>`); out.push(`<${t}>`); list = t; } out.push(`<li>${inl((ul || ol)[1])}</li>`); continue; }
+    if(list){ out.push(`</${list}>`); list = null; }
+    const hd = ln.match(/^\s*#{1,4}\s+(.*)/);
+    if(hd){ out.push(`<h4>${inl(hd[1])}</h4>`); continue; }
+    if(ln.trim()) out.push(`<p>${inl(ln)}</p>`);
+  }
+  if(list) out.push(`</${list}>`);
+  return out.join('');
+}
+const KB_IC = {
+  doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+  truck:'<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+  box:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>',
+  tool:'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+  monitor:'<path d="M3 5h18v11H3zM9 20h6M12 16v4"/>',
+  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  book:'<path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h11M9 8h5"/>',
+  bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>'
+};
+const kbIc = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${KB_IC[k] || ''}</svg>`;
+const KB_TIPS = [
+  'Перед рахунком уточніть три речі: що за об’єкт, на якому етапі роботи і хто монтує — майстер чи сам клієнт. Від цього залежить, що допродати.',
+  'Коли клієнт каже «дорого», спитайте: «З чим порівнюєте?» Часто порівнюють інший клас товару або комплект без половини позицій.',
+  'Майстру важливіше не найдешевше, а те, через що не доведеться їхати на повторний виїзд. Говоріть про надійність і гарантію.',
+  'Продаючи основний товар, одразу назвіть комплект: до змішувача — підводки, до унітаза — кнопку й кріплення, до котла — групу безпеки й фільтр.',
+  'Наступний крок у CRM записуйте з датою. «Передзвонити» без дати майже ніколи не стається.',
+  'Попросіть у майстра фото об’єкта або план — це економить десяток уточнень і показує, що ви думаєте за нього.',
+  'Після ціни витримайте паузу. Не поспішайте зі знижкою — дайте клієнту подумати й поставити питання.',
+  'Нема товару — одразу пропонуйте аналог і строк приходу. «Нема» без варіантів — це втрачений продаж.',
+  'Говоріть мовою вигоди: не «латунний корпус», а «прослужить роки й не потече».',
+  'Відкриті питання продають краще: «Що для вас найважливіше в цій ванній?» замість «Вам щось ще?»',
+  'Після доставки напишіть клієнту, чи все підійшло. Повторний клієнт обходиться дешевше за нового.',
+  'Якщо клієнт вагається між двома варіантами — порівняйте їх у трьох пунктах і скажіть, який взяли б самі і чому.'];
+
+
+// ── Іконки ──
+Object.assign(KB_IC, {
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  boss:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/><path d="M17 3.5l1.5 1.5L21 2.5"/>',
+  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+  car:'<path d="M6 9l6 6 6-6"/>',
+  ask:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.2 2.4c-.5.2-.7.5-.7 1.1M12 15.5h.01"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  cart:'<path d="M3 4h2l2.5 11h11L21 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>',
+  layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  wrench:'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/>'
+});
+const SEC_IC = { 'Компанія':'star', 'Товар':'box', 'Схеми підключення':'layers', 'Магазин':'pin', 'Доставка':'truck', 'Документи':'doc', 'Склад':'cart',
+  'CRM':'monitor', 'КУП':'monitor', 'Продажі':'chat', 'Гарантія і сервіс':'shield', 'Hotpoint.ai':'bulb' };
+const secIc = s => kbIc(SEC_IC[s] || 'book');
+const SEC_ORDER = ['Компанія','Магазин','Доставка','Товар','Схеми підключення','Документи','Гарантія і сервіс','Склад','Продажі','КУП','CRM'];
+
+// ── Питання з карток: беремо живі формулювання з рядка «питання:» ──
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+function qsOf(c, n = 3){
+  const list = String(c.qs || '').split(/\s*;\s*/).map(s => s.trim()).filter(s => s.split(/\s+/).length >= 3 && s.length <= 72);
+  const out = list.slice(0, n).map(s => cap(s).replace(/[?.]*$/, '?'));
+  return out.length ? out : [c.title];
+}
+const POPULAR_STAFF = [
+  ['doc','Документи','До кого звернутись, якщо треба видаткова?'],
+  ['truck','Доставка','Коли доставка в Самбір?'],
+  ['box','Логістика ДЦ','Коли машина з ДЦ на Львів?'],
+  ['shield','Гарантія','Брак насоса Tatra — що робити?'],
+  ['layers','Схеми','Що потрібно для підключення котла?'],
+  ['box','Безбарʼєрність','Які є поручні для людей з обмеженими можливостями?'],
+  ['chat','Заперечення','Клієнт каже «є свій постачальник» — що відповісти?'],
+  ['boss','Немає відповіді','Не знайшов відповідь — до кого звернутись?']];
+const POPULAR_CLIENT = [
+  ['truck','Доставка','Коли доставка і скільки коштує?'],
+  ['pin','Магазин','Адреса і графік магазину'],
+  ['star','Про нас','Скільки років компанії і скільки центрів комплектації?'],
+  ['box','Бренди','Які торгові марки у вас є?'],
+  ['layers','Тепла підлога','Що потрібно для колектора теплої підлоги?'],
+  ['layers','Радіатори','Що потрібно для нижнього підключення радіатора?'],
+  ['box','Безбарʼєрність','Що є для санвузла людей з обмеженими можливостями?'],
+  ['phone','Контакти','Контакти менеджерів']];
+const HINTS = [
+  'Питайте своїми словами — як у звичайному чаті. Можна уточнювати й перепитувати.',
+  'Наявність і ціну товару помічник дивиться на сайті hot-point.com.ua — назвіть модель або код.',
+  'Під кожною відповіддю є джерела — натисніть, щоб побачити, звідки інформація.',
+  'У «Розділах» (ліворуч, на телефоні — кнопка ☰) готові відповіді відкриваються миттєво, без очікування.'];
+const TIP_MS = 9000;
+const NOANS = /цього ще нема|цього немає|у довіднику (ще )?нема|у довіднику немає|не знайш(ов|ла|лося)|немає інформації|нема інформації|не вказано в джерелах|в джерелах (цього )?нема/i;
+const bossText = () => isStaff()
+  ? '<b>Немає точної відповіді в довіднику</b>Зверніться до свого керівника. Коли отримаєте відповідь — натисніть «Запропонувати правку», щоб її додали сюди для всіх.'
+  : '<b>Немає точної відповіді в довіднику</b>Зверніться до свого менеджера або на безкоштовну гарячу лінію 0-800-305-777.';
+
+// ── Стан ──
+let chat = [], view = 'home', curSec = '', tipT = null, tipI = Math.floor(Math.random() * 1000), navFilter = '';
+const chatKey = () => 'pmChat:' + (S.me?.name || 'anon') + ':' + (isStaff() ? 's' : 'c');
+const saveChat = () => ls.set(chatKey(), chat.slice(-40));
+const cardById = id => (KB.cards || []).find(c => String(c.id) === String(id));
+const HIDE_SEC = new Set(['Hotpoint.ai']);
+const secOf = c => HIDE_SEC.has(c.sec) ? (/довідник/i.test(c.title) ? 'Компанія' : '') : c.sec;
+const browse = () => visible().filter(c => secOf(c));
+const sections = () => { const by = {}; for(const c of browse()) (by[secOf(c)] ||= []).push(c);
+  return Object.entries(by).sort((a, b) => ((SEC_ORDER.indexOf(a[0]) + 1) || 99) - ((SEC_ORDER.indexOf(b[0]) + 1) || 99)); };
+
+// ── Ліва панель ──
+function drawNav(){
+  const secs = sections(), f = navFilter.trim().toLowerCase();
+  const list = f ? browse().filter(c => (c.title + ' ' + c.qs + ' ' + c.sec).toLowerCase().includes(f)) : null;
+  $('nav').innerHTML = `<div class="find">${kbIc('search')}<input id="navQ" type="search" placeholder="Знайти тему…" value="${esc(navFilter)}" autocomplete="off"></div>
+    <button class="ni ${view === 'home' ? 'on' : ''}" data-home><span class="ic">${kbIc('home')}</span><span>Головна і чат</span></button>
+    ${list ? `<h6>Знайдено · ${list.length}</h6>` + (list.map(c => `<button class="ni" data-card="${c.id}"><span class="ic">${secIc(secOf(c))}</span><span>${esc(c.title)}</span></button>`).join('') || '<p class="small" style="padding:4px 10px">Нічого не знайшлося. Спитайте помічника внизу.</p>')
+      : `<h6>Розділи</h6>` + secs.map(([s, cs]) => `<button class="ni ${view === 'sec' && curSec === s ? 'on' : ''}" data-sec="${esc(s)}"><span class="ic">${secIc(s)}</span><span>${esc(s)}</span><em>${cs.length}</em></button>`).join('')}
+    <div class="help"><b>${kbIc('boss')}Немає відповіді?</b>${isStaff() ? 'Зверніться до свого керівника.' : 'Зверніться до свого менеджера або на 0-800-305-777.'}
+      ${isStaff() ? `<div class="links"><a href="${KB_DOC_URL}" target="_blank" rel="noopener">Редагувати базу</a><a href="${NOTEBOOK_URL}" target="_blank" rel="noopener">NotebookLM</a></div>` : ''}</div>`;
+  const inp = $('navQ');
+  inp.oninput = () => { navFilter = inp.value; const pos = inp.selectionStart; drawNav(); const n = $('navQ'); n.focus(); n.setSelectionRange(pos, pos); };
+}
+function navOpen(on){ $('nav').classList.toggle('open', on); let s = document.querySelector('.scrim');
+  if(on && !s){ s = document.createElement('div'); s.className = 'scrim'; s.onclick = () => navOpen(false); document.body.appendChild(s); }
+  if(!on && s) s.remove(); }
+$('navBtn').onclick = () => navOpen(!$('nav').classList.contains('open'));
+
+// ── Головна: привітання, популярні питання, усі питання за темами ──
+function homeHtml(){
+  const name = (S.me?.name || '').split(' ')[isStaff() ? 0 : 0] || '';
+  const first = name ? name.split('-')[0] : '';
+  const pop = isStaff() ? POPULAR_STAFF : POPULAR_CLIENT;
+  return `<div class="hello"><h1>Чим допомогти${first ? ', ' + esc(first) : ''}<i>?</i></h1>
+    <p>Я знаю все, що записано в базі знань «Гарячої Точки»: компанія, магазин, доставка${isStaff() ? ' і маршрути ДЦ, документи, гарантія, КУП, продажі' : ', гарантія'}, товар і схеми підключення. Питайте своїми словами внизу — або оберіть готове питання.</p></div>
+    <div class="sec-t"><b>Популярні питання</b></div>
+    <div class="pop">${pop.map(([ic, t, q]) => `<button class="qcard" data-ask="${esc(q)}"><span class="ti">${kbIc(ic)}</span><span><small>${esc(t)}</small><span>${esc(q)}</span></span></button>`).join('')}</div>
+    <div class="sec-t"><b>Усі питання за темами · ${browse().length}</b><button data-expand>Розгорнути все</button></div>
+    <div class="topics">${sections().map(([s, cs], i) => `<details class="tp"${i < 2 ? ' open' : ''}><summary><span class="ic">${secIc(s)}</span>${esc(s)}<em>${cs.length}</em><svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${KB_IC.car}</svg></summary>
+      <div class="qs">${cs.flatMap(c => qsOf(c, 2)).map(q => `<button class="chip" data-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div></details>`).join('')}</div>`;
+}
+
+// ── Розділ: питання-відповіді прямо з бази (миттєво, без ШІ) ──
+function secHtml(s){
+  const cs = browse().filter(c => secOf(c) === s);
+  return `<div class="sh"><span class="ic">${secIc(s)}</span><div><h2>${esc(s)}</h2><p>${cs.length} ${cs.length === 1 ? 'тема' : cs.length < 5 ? 'теми' : 'тем'} · відповіді відкриваються одразу. Не те? Запитайте помічника внизу.</p></div></div>
+    <div class="faq">${cs.map(c => cardFaq(c)).join('')}</div>`;
+}
+function cardFaq(c, open){
+  const qs = qsOf(c, 2).filter(q => q !== c.title);
+  return `<details class="fq" id="card${c.id}"${open ? ' open' : ''}><summary><span class="q">${c.id}</span><span class="tt">${esc(c.title)}${qs.length ? `<small>${esc(qs.join(' · '))}</small>` : ''}</span><svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${KB_IC.car}</svg></summary>
+    <div class="ans"><div class="txt">${rich(c.text)}</div>
+      <div class="meta">${c.aud === 'staff' ? '<span class="tag staff">для персоналу</span>' : '<span class="tag">для всіх</span>'}${c.upd ? `<span>оновлено ${esc(c.upd)}</span>` : ''}<span class="sp"></span>
+        <button class="lnk" data-ask="${esc('Розкажи коротко: ' + c.title)}">${kbIc('ask')}Запитати помічника</button>
+        <button class="lnk" data-fix="${c.id}">${kbIc('edit')}Неточно?</button></div></div></details>`;
+}
+
+// ── Чат ──
+const tipBox = (txt, pin) => `<div class="tip"${pin ? ' style="background:var(--sunk)"' : ''}><div class="h">${kbIc('bulb')}${isStaff() ? (pin ? 'Порада, поки чекали' : 'Порада менеджеру') : 'Підказка'}</div><p>${esc(txt)}</p>${pin ? '' : `<div class="bar" style="animation-duration:${TIP_MS}ms"></div>`}</div>`;
+const nextTip = () => { const L = isStaff() ? KB_TIPS : HINTS; return L[tipI++ % L.length]; };
+const citesOf = t => [...new Set((String(t).match(/\[\d{1,2}(?:\s*,\s*\d{1,2})*\]/g) || []).flatMap(x => x.slice(1, -1).split(/\s*,\s*/)))];
+function related(q, cited){
+  if(!KB.cards) return [];
+  const used = new Set(cited.map(String)), out = [];
+  for(const { c } of search(q, 8)){ if(used.has(String(c.id))) continue; for(const x of qsOf(c, 1)) if(!out.includes(x)) out.push(x); if(out.length >= 4) break; }
+  if(out.length < 3) for(const id of cited){ const c = cardById(id); if(c) for(const x of qsOf(c, 3).slice(1)) if(!out.includes(x) && out.length < 4) out.push(x); }
+  return out;
+}
+function msgHtml(m, i){
+  if(m.role === 'me') return `<div class="m-me">${esc(m.text)}</div>`;
+  if(m.typing) return `<div class="m-ai"><div class="av">ГТ</div><div class="bd"><div class="think"><span class="sp"></span><span id="step">${esc(m.step || 'Шукаю в базі знань…')}</span></div><div id="tipBox">${tipBox(m.tip || '')}</div></div></div>`;
+  const cited = citesOf(m.text).map(id => id === '0' ? null : cardById(id)).filter(Boolean);
+  const last = i === chat.length - 1, noans = !m.err && NOANS.test(m.text);
+  const rel = last && !m.err ? related((chat[i - 1]?.text || '') + ' ' + m.text.slice(0, 200), cited.map(c => c.id)) : [];
+  return `<div class="m-ai${m.err ? ' err' : ''}"><div class="av">ГТ</div><div class="bd"><div class="txt">${rich(m.text)}</div>
+      ${m.route ? `<div class="route">${kbIc('truck')}<span>${esc(m.route)}</span></div>` : ''}
+      ${noans ? `<div class="boss">${kbIc('boss')}<span>${bossText()}</span></div>` : ''}
+      ${cited.length ? `<div class="srcs"><span>Джерела</span>${cited.map(c => `<button class="sc" data-card="${c.id}" title="${esc(c.title)}"><b>${c.id}</b><em>${esc(c.title)}</em></button>`).join('')}</div>` : ''}
+      ${m.err ? '' : `<div class="acts"><button data-copy="${i}">${kbIc('copy')}Копіювати</button><button data-fix="${cited[0]?.id || 0}" data-q="${esc(chat[i - 1]?.text || '')}">${kbIc('edit')}Неточно? Запропонувати правку</button></div>`}</div></div>
+    ${last && m.tip ? `<div style="margin-left:42px">${tipBox(m.tip, true)}</div>` : ''}
+    ${rel.length ? `<div class="next"><span>Ще питають</span>${rel.map(q => `<button class="chip" data-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div>` : ''}`;
+}
+function draw(){
+  const v = $('view');
+  if(!KB.cards){ v.innerHTML = '<div class="wait"><div><div class="sp"></div>Завантажую базу знань…</div></div>'; return; }
+  if(view === 'sec') v.innerHTML = `<div class="col">${secHtml(curSec)}</div>`;
+  else if(!chat.length) v.innerHTML = `<div class="col">${homeHtml()}</div>`;
+  else { v.innerHTML = `<div class="col"><div class="feed">${chat.map(msgHtml).join('')}</div></div>`; v.scrollTop = v.scrollHeight; }
+  $('newBtn').hidden = !(view === 'home' && chat.length);
+  drawNav();
+}
+function go(to, sec){ view = to; curSec = sec || ''; navOpen(false); draw(); $('view').scrollTop = view === 'home' && chat.length ? $('view').scrollHeight : 0; }
+function openCard(id){
+  const c = cardById(id); if(!c) return;
+  let p = document.querySelector('.pop-bg'); if(!p){ p = document.createElement('div'); p.className = 'pop-bg'; document.body.appendChild(p); }
+  p.innerHTML = `<div class="pop-box"><div class="hd"><b>${esc(c.title)}</b><button class="ico" data-x aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="txt">${rich(c.text)}</div>
+    <div class="fq" style="border:0"><div class="meta"><span class="tag">${esc(secOf(c) || c.sec)}</span>${c.aud === 'staff' ? '<span class="tag staff">для персоналу</span>' : ''}${c.upd ? `<span>оновлено ${esc(c.upd)}</span>` : ''}<span class="sp"></span>
+      <button class="lnk" data-ask="${esc('Розкажи коротко: ' + c.title)}">${kbIc('ask')}Запитати помічника</button><button class="lnk" data-fix="${c.id}">${kbIc('edit')}Неточно?</button></div></div></div>`;
+  p.onclick = e => { if(e.target === p || e.target.closest('[data-x]')) p.remove(); };
+}
+function ideaForm(ctx){
+  let p = document.querySelector('.pop-bg'); if(!p){ p = document.createElement('div'); p.className = 'pop-bg'; document.body.appendChild(p); }
+  p.innerHTML = `<div class="pop-box"><div class="hd"><b>Запропонувати правку</b><button class="ico" data-x aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="small" style="margin:0 0 10px">Що неточно або чого бракує? ${isStaff() ? 'Напишіть відповідь, яку дав керівник, — її додадуть у базу.' : 'Ми перевіримо й доповнимо базу.'}</p>
+    <textarea id="ideaT" placeholder="напр.: видаткові тепер робить … , телефон …"></textarea>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:10px"><button class="btn" id="ideaGo">Надіслати</button><span class="small" id="ideaOk"></span></div></div>`;
+  p.onclick = e => { if(e.target === p || e.target.closest('[data-x]')) p.remove(); };
+  $('ideaT').focus();
+  $('ideaGo').onclick = async () => { const t = $('ideaT').value.trim(); if(!t) return;
+    $('ideaGo').disabled = true; try{ await API('suggest', { kind:'від користувача', text:t, context:'помічник' + (ctx ? ' · ' + ctx : '') }); $('ideaOk').textContent = 'Дякуємо! Записали.'; $('ideaT').value = ''; }catch(e){ $('ideaOk').textContent = e.message; } $('ideaGo').disabled = false; };
+}
+
+async function send(q){
+  q = String(q ?? $('q').value).trim(); if(!q || BUSY) return;
+  document.querySelector('.pop-bg')?.remove();
+  BUSY = true; $('q').value = ''; grow(); view = 'home';
+  const hist = chat.filter(m => !m.typing && !m.err);
+  chat.push({ role:'me', text:q }); const w = { role:'ai', typing:true, tip:nextTip(), step:'Шукаю в базі знань…' }; chat.push(w); draw();
+  const steps = ['Шукаю в базі знань…', 'Читаю потрібні джерела…', 'Звіряю факти…', 'Формулюю відповідь…'];
+  if(/наявн|залишк|на складі|ціна|скільки кошт/i.test(q)) steps.splice(1, 0, 'Дивлюся на сайті hot-point.com.ua…');
+  let st = 0; const stepT = setInterval(() => { if(st < steps.length - 1){ w.step = steps[++st]; const el = $('step'); if(el) el.textContent = w.step; } }, 2200);
+  clearInterval(tipT); tipT = setInterval(() => { w.tip = nextTip(); const el = $('tipBox'); if(el) el.innerHTML = tipBox(w.tip); }, TIP_MS);
+  try{
+    await kbLoad();
+    const r = routeAnswer(q) || routeAnswer(hist.filter(m => m.role === 'me').slice(-1)[0]?.text + ' ' + q);
+    const route = r?.zone ? r.text : r?.ask ? `Назва неоднозначна, уточнити зону: ${r.ask.join(' / ')}` : r?.miss ? `Зону «${r.miss}» у маршрутах не знайдено${r.like.length ? '; схожі: ' + r.like.join(', ') : ''}` : '';
+    const key = 'pmA:' + KB.ver + ':' + skel(q) + ':' + (isStaff() ? 's' : 'c') + ':' + route;
+    let text = !hist.length ? ls.get(key) : null;
+    if(!text){
+      const res = await fetch(KB_GS, { method:'POST', body:JSON.stringify({ action:'ask', token:apiKey(), q, history:hist.slice(-6).map(m => ({ role:m.role, text:m.text })), route }) }).then(r => r.json());
+      if(res.status === 401){ ls.del('hpuser'); gate('register'); throw new Error('Увійдіть, щоб користуватися помічником.'); }
+      if(!res.ok) throw new Error(res.error || 'Помічник не відповів');
+      text = res.text;
+      if(!hist.length) ls.set(key, text);
+    }
+    Object.assign(w, { typing:false, text, route:r?.zone ? r.text : '' });
+  }catch(e){ Object.assign(w, { typing:false, err:true, text:'Не вдалося отримати відповідь: ' + (e.message || 'помилка') + '. Спробуйте ще раз.' }); }
+  clearInterval(stepT); clearInterval(tipT); delete w.step;
+  BUSY = false; saveChat(); draw(); if(!mob()) $('q').focus({ preventScroll:true });
+}
+
+// ── Події ──
+const grow = () => { const t = $('q'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 160) + 'px'; };
+$('q').addEventListener('input', grow);
+$('q').addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); send(); } });
+$('go').onclick = () => send();
+$('newBtn').onclick = () => { chat = []; saveChat(); go('home'); $('q').focus(); };
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-ask]'); if(a){ e.preventDefault(); send(a.dataset.ask); return; }
+  const h = e.target.closest('[data-home]'); if(h){ go('home'); return; }
+  const s = e.target.closest('[data-sec]'); if(s){ go('sec', s.dataset.sec); return; }
+  const c = e.target.closest('[data-card]'); if(c){ navOpen(false); openCard(c.dataset.card); return; }
+  const f = e.target.closest('[data-fix]'); if(f){ const card = cardById(f.dataset.fix); ideaForm((f.dataset.q ? 'питання: ' + f.dataset.q : '') + (card ? ' · картка: ' + card.title : '')); return; }
+  const x = e.target.closest('[data-expand]'); if(x){ const all = document.querySelectorAll('.tp'), open = [...all].some(d => !d.open); all.forEach(d => d.open = open); x.textContent = open ? 'Згорнути все' : 'Розгорнути все'; return; }
+  const cp = e.target.closest('[data-copy]'); if(cp){ const m = chat[+cp.dataset.copy]; navigator.clipboard?.writeText(String(m?.text || '').replace(/\s*\[\d{1,2}(?:\s*,\s*\d{1,2})*\]/g, '').replace(/\*\*/g, '')).then(() => { cp.lastChild.textContent = 'Скопійовано ✓'; setTimeout(() => cp.lastChild.textContent = 'Копіювати', 1500); }); return; }
+  const ct = e.target.closest('.txt .kb-cite[data-cite]'); if(ct){ openCard(ct.dataset.cite); return; }
+});
+addEventListener('keydown', e => { if(e.key === 'Escape'){ document.querySelector('.pop-bg')?.remove(); navOpen(false); } });
+
+// ── Голос ──
+const MIC_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+document.querySelectorAll('[data-mic]').forEach(b => b.innerHTML = MIC_SVG);
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recNow = null;
+document.addEventListener('click', e => { const b = e.target.closest('[data-mic]'); if(!b) return;
+  if(!SR){ alert('Голосовий ввід у цьому браузері недоступний. На iPhone натисніть мікрофон на клавіатурі.'); return; }
+  if(recNow){ recNow.stop(); return; }
+  const el = $(b.dataset.mic), base = el.value ? el.value.replace(/\s*$/, ' ') : '', r = new SR();
+  r.lang = 'uk-UA'; r.interimResults = true; r.continuous = true;
+  r.onresult = ev => { let t = ''; for(const x of ev.results) t += x[0].transcript; el.value = base + t; grow(); };
+  r.onend = () => { recNow = null; b.classList.remove('rec'); };
+  r.onerror = ev => { if(ev.error === 'not-allowed') alert('Дозвольте доступ до мікрофона в браузері.'); };
+  recNow = r; b.classList.add('rec'); r.start(); });
+
+// ── Вхід (лише для своїх: менеджери, директори, клієнти «Гарячої Точки») ──
+function gate(mode){
+  let g = $('gate'); if(!g){ g = document.createElement('div'); g.id = 'gate'; g.className = 'pop-bg'; g.style.zIndex = 100; document.body.appendChild(g); }
+  if(mode === 'closed'){ g.innerHTML = `<div class="pop-box" style="max-width:400px"><div class="hd"><b>Доступ закрито</b></div><p style="margin:0;color:var(--muted)">Ваш доступ до помічника закрито. Зверніться до свого керівника або менеджера.</p></div>`; return; }
+  g.innerHTML = `<form class="pop-box" id="reg" style="max-width:400px">
+    <img src="hp_logo.svg" alt="Гаряча Точка" style="height:28px;margin-bottom:14px">
+    <div class="hd"><b>Вхід у Помічник</b></div>
+    <p class="small" style="margin:-4px 0 14px">Помічник працює після входу. Якщо Ви вже реєструвались у сервісах «Гарячої Точки» — введіть ті самі дані.</p>
+    <label>ПІБ<input name="name" required autocomplete="name"></label>
+    <label>Пошта<input name="email" type="email" required autocomplete="email"></label>
+    <label>Телефон<input name="phone" type="tel" required autocomplete="tel" placeholder="+380…"></label>
+    <div id="regErr" style="color:#b42318;font-size:13px;min-height:18px;margin-bottom:6px"></div>
+    <button class="btn" style="width:100%;height:46px;font-size:15px">Увійти</button></form>`;
+  $('reg').onsubmit = async e => {
+    e.preventDefault(); const f = e.target, btn = f.querySelector('button'), err = $('regErr');
+    btn.disabled = true; btn.textContent = 'Входжу…'; err.textContent = '';
+    try{
+      const w = await proxyCall({ action:'register', name:f.name.value, email:f.email.value, phone:f.phone.value });
+      if(w.status === 403) return gate('closed');
+      if(w.status !== 200 || !w.data?.token) throw new Error(w.data?.error?.message || 'Не вдалося увійти');
+      ls.set('hpuser', { token:w.data.token, name:w.data.name }); g.remove(); boot();
+    }catch(ex){ err.textContent = ex.message || 'Немає з\'єднання. Спробуйте ще раз.'; btn.disabled = false; btn.textContent = 'Увійти'; }
+  };
+}
+function meShow(){
+  const n = S.me?.name || (ls.get('hpuser') || {}).name || ''; if(!n) return;
+  $('meBtn').hidden = false; $('meN').textContent = n.split(' ').slice(0, 2).join(' ');
+  $('meR').textContent = S.me ? (isClient() ? 'Клієнт' : S.me.role === 'директор' ? 'Директор' : 'Менеджер') : '';
+  $('meAv').textContent = n.split(/[\s-]+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase();
+}
+$('meBtn').onclick = () => { if(confirm('Вийти з акаунта?')){ ls.del('hpuser'); ls.del('hpboot'); ls.del('pmMe'); location.reload(); } };
+function meCached(){ const b = ls.get('hpboot'); if(b?.me && b.tok === apiKey()) return b.me; const p = ls.get('pmMe'); return p?.tok === apiKey() ? p.me : null; }
+let started = false;
+async function start(){
+  if(started) return; started = true;
+  chat = ls.get(chatKey()) || [];
+  $('dock').hidden = false; draw();
+  try{ await kbLoad(); draw(); }
+  catch(e){ $('view').innerHTML = `<div class="col"><div class="m-ai err"><div class="av">ГТ</div><div class="bd">${esc(e.message)}. Оновіть сторінку.</div></div></div>`; }
+  const q0 = new URLSearchParams(location.search).get('q'); if(q0) send(q0);
+  else if(!mob()) $('q').focus({ preventScroll:true });
+}
+async function boot(){
+  if(!apiKey()) return gate('register');
+  const c = meCached(); if(c){ S.me = c; meShow(); start(); }
+  try{
+    const me = await API('me'), was = isStaff();
+    S.me = me; ls.set('pmMe', { me, tok:apiKey() }); meShow();
+    if(!started) start(); else if(was !== isStaff()){ chat = ls.get(chatKey()) || []; KB.cards = null; KB.loading = null; await kbLoad().catch(() => {}); draw(); }
+  }catch(e){ if(!started && apiKey()) $('view').innerHTML = `<div class="wait"><div class="small">Не вдалося перевірити вхід: ${esc(e.message)}. Оновіть сторінку.</div></div>`; }
+}
+boot();
+</script>
 </body>
 </html>
