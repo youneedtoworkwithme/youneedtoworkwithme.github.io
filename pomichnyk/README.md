@@ -1,4 +1,4 @@
-# Помічник «Гарячої Точки»
+# ШІ-помічник «Гарячої Точки»
 Окремий сайт бази знань: https://youneedtoworkwithme.github.io/pomichnyk/
 
 - Відповіді бере з Google Doc «Довідник ГТ — база знань» через Apps Script (код: репозиторій aihotpoint, `apps-script/dovidnyk.gs`). Правите документ — сайт підхоплює сам (до 10 хв).

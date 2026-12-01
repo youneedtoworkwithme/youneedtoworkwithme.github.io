@@ -8,8 +8,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#F2673A">
-<title>Помічник «Гарячої Точки»</title>
-<meta property="og:title" content="Помічник «Гарячої Точки»">
+<title>ШІ-помічник «Гарячої Точки»</title>
+<meta property="og:title" content="ШІ-помічник «Гарячої Точки»">
 <meta property="og:description" content="Відповіді про компанію, доставку, документи, гарантію, КУП і товар — з бази знань «Гарячої Точки».">
 <link rel="icon" href="hp_logo.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap">
@@ -230,7 +230,7 @@ svg{flex:none}
 <header class="top">
   <button class="ico" id="navBtn" aria-label="Розділи"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="logo" href="https://hot-point.com.ua/" target="_blank" rel="noopener"><img src="hp_logo.svg" alt="Гаряча Точка"></a>
-  <div class="name"><b>Помічник</b><small>база знань для команди і клієнтів</small></div>
+  <div class="name"><b>ШІ-помічник</b><small>«Гарячої Точки» — для команди і клієнтів</small></div>
   <span class="sp"></span>
   <button class="btn2" id="newBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Нове питання</span></button>
   <button class="me" id="meBtn" hidden title="Акаунт"><span class="av" id="meAv"></span><span class="who"><b id="meN"></b><i id="meR"></i></span></button>
@@ -243,7 +243,7 @@ svg{flex:none}
       <div class="comp"><textarea id="q" rows="1" placeholder="Запитайте своїми словами: доставка, документи, гарантія, товар…"></textarea>
         <button class="mic" data-mic="q" aria-label="Сказати голосом" title="Сказати голосом"></button>
         <button class="go" id="go" aria-label="Надіслати"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-      <div class="foot"><span id="footT">Відповіді — лише з бази знань «Гарячої Точки» · безкоштовно</span><span class="kbd">Enter — надіслати · Shift+Enter — новий рядок</span></div>
+      <div class="foot"><span id="footT">ШІ-помічник відповідає лише з бази знань «Гарячої Точки»</span><span class="kbd">Enter — надіслати · Shift+Enter — новий рядок</span></div>
     </div>
   </div>
 </div>
@@ -251,7 +251,7 @@ svg{flex:none}
 <script>
 const $ = id => document.getElementById(id);
 // Одне постійне посилання: сторінка сама перевіряє, чи на GitHub не вийшла новіша версія, і тихо перезавантажується. При кожному оновленні міняти APP_VER.
-const APP_VER = '2026-12-01.2';
+const APP_VER = '2026-12-01.3';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ls = { get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}, del(k){try{localStorage.removeItem(k)}catch{}} };
 (() => {
@@ -269,10 +269,8 @@ const ls = { get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return 
   setInterval(() => check(false), 15*60*1000);
 })();
 
-// ── Сервер: Apps Script «Довідник ГТ» читає Google Doc (той самий, що в NotebookLM) і відповідає через безкоштовний Gemini ──
+// ── Сервер: Apps Script «Довідник ГТ» читає базу знань (Google Doc) і відповідає ──
 const KB_GS = 'https://script.google.com/macros/s/AKfycbxNaN8gATHoJ0iMYUpVJCGXRbR8VhsHQHjNlk8zVbOH9S0Uofv8OkLror1IUqu_cF2SvQ/exec';
-const NOTEBOOK_URL = 'https://notebook.google.com/notebook/6a1d17cd-ecaa-490c-b308-5f40dc90fc3a';
-const KB_DOC_URL = 'https://docs.google.com/document/d/1VEr9AJGphtLcesIItjsDHs-f2Rc3oJ9F3kTz9iAb-as/edit';
 const KB_URL = 'kb/hotpoint-kb-public.md', KB_ROUTES = 'kb/dostavka.json';
 // Вхід — спільний список користувачів «Гарячої Точки» (Google Таблиця); реєстрація і перевірка токена — через цей проксі
 const PROXY_URL = 'https://script.google.com/macros/s/AKfycbxUcsHI9dwTH3pIKess3OKjIlpSBeBZxOcV-oZKR-yRBJSfxY_dpDe57JAiqNAwzo4p/exec';
@@ -481,7 +479,7 @@ Object.assign(KB_IC, {
   wrench:'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/>'
 });
 const SEC_IC = { 'Компанія':'star', 'Товар':'box', 'Схеми підключення':'layers', 'Магазин':'pin', 'Доставка':'truck', 'Документи':'doc', 'Склад':'cart',
-  'CRM':'monitor', 'КУП':'monitor', 'Продажі':'chat', 'Гарантія і сервіс':'shield', 'Hotpoint.ai':'bulb' };
+  'CRM':'monitor', 'КУП':'monitor', 'Продажі':'chat', 'Гарантія і сервіс':'shield' };
 const secIc = s => kbIc(SEC_IC[s] || 'book');
 const SEC_ORDER = ['Компанія','Магазин','Доставка','Товар','Схеми підключення','Документи','Гарантія і сервіс','Склад','Продажі','КУП','CRM'];
 
@@ -526,7 +524,7 @@ let chat = [], view = 'home', curSec = '', tipT = null, tipI = Math.floor(Math.r
 const chatKey = () => 'pmChat:' + (S.me?.name || 'anon') + ':' + (isStaff() ? 's' : 'c');
 const saveChat = () => ls.set(chatKey(), chat.slice(-40));
 const cardById = id => (KB.cards || []).find(c => String(c.id) === String(id));
-const HIDE_SEC = new Set(['Hotpoint.ai']);
+const HIDE_SEC = new Set();
 const secOf = c => HIDE_SEC.has(c.sec) ? (/довідник/i.test(c.title) ? 'Компанія' : '') : c.sec;
 const browse = () => visible().filter(c => secOf(c));
 const sections = () => { const by = {}; for(const c of browse()) (by[secOf(c)] ||= []).push(c);
@@ -541,7 +539,7 @@ function drawNav(){
     ${list ? `<h6>Знайдено · ${list.length}</h6>` + (list.map(c => `<button class="ni" data-card="${c.id}"><span class="ic">${secIc(secOf(c))}</span><span>${esc(c.title)}</span></button>`).join('') || '<p class="small" style="padding:4px 10px">Нічого не знайшлося. Спитайте помічника внизу.</p>')
       : `<h6>Розділи</h6>` + secs.map(([s, cs]) => `<button class="ni ${view === 'sec' && curSec === s ? 'on' : ''}" data-sec="${esc(s)}"><span class="ic">${secIc(s)}</span><span>${esc(s)}</span><em>${cs.length}</em></button>`).join('')}
     <div class="help"><b>${kbIc('boss')}Немає відповіді?</b>${isStaff() ? 'Зверніться до свого керівника.' : 'Зверніться до свого менеджера або на 0-800-305-777.'}
-      ${isStaff() ? `<div class="links"><a href="${KB_DOC_URL}" target="_blank" rel="noopener">Редагувати базу</a><a href="${NOTEBOOK_URL}" target="_blank" rel="noopener">NotebookLM</a></div>` : ''}</div>`;
+</div>`;
   const inp = $('navQ');
   inp.oninput = () => { navFilter = inp.value; const pos = inp.selectionStart; drawNav(); const n = $('navQ'); n.focus(); n.setSelectionRange(pos, pos); };
 }
@@ -556,7 +554,7 @@ function homeHtml(){
   const first = name ? name.split('-')[0] : '';
   const pop = isStaff() ? POPULAR_STAFF : POPULAR_CLIENT;
   return `<div class="hello"><h1>Чим допомогти${first ? ', ' + esc(first) : ''}<i>?</i></h1>
-    <p>Я знаю все, що записано в базі знань «Гарячої Точки»: компанія, магазин, доставка${isStaff() ? ' і маршрути ДЦ, документи, гарантія, КУП, продажі' : ', гарантія'}, товар і схеми підключення. Питайте своїми словами внизу — або оберіть готове питання.</p></div>
+    <p>Я ШІ-помічник «Гарячої Точки». Знаю все, що записано в базі знань: компанія, магазин, доставка${isStaff() ? ' і маршрути ДЦ, документи, гарантія, КУП, продажі' : ', гарантія'}, товар і схеми підключення. Питайте своїми словами внизу — або оберіть готове питання.</p></div>
     <div class="sec-t"><b>Популярні питання</b></div>
     <div class="pop">${pop.map(([ic, t, q]) => `<button class="qcard" data-ask="${esc(q)}"><span class="ti">${kbIc(ic)}</span><span><small>${esc(t)}</small><span>${esc(q)}</span></span></button>`).join('')}</div>
     <div class="sec-t"><b>Усі питання за темами · ${browse().length}</b><button data-expand>Розгорнути все</button></div>
