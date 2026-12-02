@@ -251,7 +251,7 @@ svg{flex:none}
 <script>
 const $ = id => document.getElementById(id);
 // Одне постійне посилання: сторінка сама перевіряє, чи на GitHub не вийшла новіша версія, і тихо перезавантажується. При кожному оновленні міняти APP_VER.
-const APP_VER = '2026-12-01.3';
+const APP_VER = '2026-12-02.1';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ls = { get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}, del(k){try{localStorage.removeItem(k)}catch{}} };
 (() => {
@@ -284,7 +284,7 @@ async function proxyCall(payload){ const res = await fetch(PROXY_URL, {method:'P
 const API = async (action, data = {}) => {
   const w = await proxyCall({ token:apiKey(), action, ...data });
   if(w.status === 401){ ls.del('hpuser'); gate('register'); throw new Error('Потрібен вхід.'); }
-  if(w.status === 403){ gate('closed'); throw new Error('Доступ закрито.'); }
+  if(w.status === 403 && /закрито/i.test(w.data?.error?.message || '')){ gate('closed'); throw new Error('Доступ закрито.'); }
   if(w.status !== 200) throw new Error(w.data?.error?.message || `помилка ${w.status}`);
   return w.data;
 };
@@ -695,29 +695,67 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-mic]
   r.onerror = ev => { if(ev.error === 'not-allowed') alert('Дозвольте доступ до мікрофона в браузері.'); };
   recNow = r; b.classList.add('rec'); r.start(); });
 
-// ── Вхід (лише для своїх: менеджери, директори, клієнти «Гарячої Точки») ──
+// ── Вхід: телефон → (є акаунт з паролем: пароль) / (акаунт без пароля: пошта + новий пароль) / (новий: реєстрація) ──
+const PASS_WARN = '<p class="small" style="margin:-2px 0 10px;color:#8a4a1c">Придумайте окремий простий пароль — не від пошти, банку чи соцмереж. Якщо забудете, його нагадає Ваш керівник або менеджер.</p>';
 function gate(mode){
   let g = $('gate'); if(!g){ g = document.createElement('div'); g.id = 'gate'; g.className = 'pop-bg'; g.style.zIndex = 100; document.body.appendChild(g); }
   if(mode === 'closed'){ g.innerHTML = `<div class="pop-box" style="max-width:400px"><div class="hd"><b>Доступ закрито</b></div><p style="margin:0;color:var(--muted)">Ваш доступ до помічника закрито. Зверніться до свого керівника або менеджера.</p></div>`; return; }
-  g.innerHTML = `<form class="pop-box" id="reg" style="max-width:400px">
-    <img src="hp_logo.svg" alt="Гаряча Точка" style="height:28px;margin-bottom:14px">
-    <div class="hd"><b>Вхід у Помічник</b></div>
-    <p class="small" style="margin:-4px 0 14px">Помічник працює після входу. Якщо Ви вже реєструвались у сервісах «Гарячої Точки» — введіть ті самі дані.</p>
-    <label>ПІБ<input name="name" required autocomplete="name"></label>
-    <label>Пошта<input name="email" type="email" required autocomplete="email"></label>
-    <label>Телефон<input name="phone" type="tel" required autocomplete="tel" placeholder="+380…"></label>
-    <div id="regErr" style="color:#b42318;font-size:13px;min-height:18px;margin-bottom:6px"></div>
-    <button class="btn" style="width:100%;height:46px;font-size:15px">Увійти</button></form>`;
-  $('reg').onsubmit = async e => {
-    e.preventDefault(); const f = e.target, btn = f.querySelector('button'), err = $('regErr');
-    btn.disabled = true; btn.textContent = 'Входжу…'; err.textContent = '';
-    try{
-      const w = await proxyCall({ action:'register', name:f.name.value, email:f.email.value, phone:f.phone.value });
-      if(w.status === 403) return gate('closed');
-      if(w.status !== 200 || !w.data?.token) throw new Error(w.data?.error?.message || 'Не вдалося увійти');
-      ls.set('hpuser', { token:w.data.token, name:w.data.name }); g.remove(); boot();
-    }catch(ex){ err.textContent = ex.message || 'Немає з\'єднання. Спробуйте ще раз.'; btn.disabled = false; btn.textContent = 'Увійти'; }
+  const step = (html, onSubmit, focus) => {
+    g.innerHTML = `<form class="pop-box" id="reg" style="max-width:400px" novalidate>
+      <img src="hp_logo.svg" alt="Гаряча Точка" style="height:28px;margin-bottom:14px">${html}
+      <div id="regErr" style="color:#b42318;font-size:13px;min-height:18px;margin:4px 0 6px"></div></form>`;
+    const f = $('reg'), err = $('regErr'), btn = f.querySelector('button.btn');
+    f.onsubmit = async e => { e.preventDefault(); err.textContent = ''; const old = btn.textContent; btn.disabled = true; btn.textContent = 'Зачекайте…';
+      try{ await onSubmit(f); }catch(ex){ err.textContent = ex.message || 'Немає з’єднання. Спробуйте ще раз.'; btn.disabled = false; btn.textContent = old; } };
+    f.querySelectorAll('[data-back]').forEach(b => b.onclick = () => phoneStep(f.phone?.value || ''));
+    setTimeout(() => (f.querySelector(focus) || f.querySelector('input:not([type=hidden])'))?.focus(), 60);
   };
+  const BTN = t => `<button class="btn" style="width:100%;height:46px;font-size:15px">${t}</button>`;
+  const BACK = `<button type="button" class="btn ghost" data-back style="width:100%;margin-top:8px;background:transparent;color:var(--muted);border:0">← Інший телефон</button>`;
+  const done = d => { if(!d?.token) throw new Error('Не вдалося увійти'); ls.set('hpuser', { token:d.token, name:d.name, role:d.role }); g.remove(); boot(); };
+  const call = async p => { const w = await proxyCall(p);
+    if(w.status === 403 && /закрито/i.test(w.data?.error?.message || '')){ gate('closed'); throw new Error('Доступ закрито'); }
+    if(w.status !== 200) throw new Error(w.data?.error?.message || 'Помилка ' + w.status); return w.data; };
+  const hid = ph => `<input type="hidden" name="phone" value="${esc(ph)}">`;
+  function phoneStep(ph){
+    step(`<div class="hd"><b>Вхід у Помічник</b></div>
+      <p class="small" style="margin:-4px 0 14px">Вкажіть свій телефон. Якщо Ви вже реєструвались у сервісах «Гарячої Точки» — далі попросимо пароль.</p>
+      <label>Телефон<input name="phone" type="tel" required autocomplete="tel" placeholder="+380…" value="${esc(ph || '')}"></label>${BTN('Далі')}`,
+      async f => {
+        if(f.phone.value.replace(/\D/g, '').length < 9) throw new Error('Вкажіть телефон повністю');
+        const r = await call({ action:'lookup', phone:f.phone.value });
+        if(r.user && r.hasPassword) loginStep(f.phone.value); else if(r.user) claimStep(f.phone.value); else regStep(f.phone.value);
+      }, 'input[name=phone]');
+  }
+  function loginStep(ph){
+    step(`<div class="hd"><b>З поверненням!</b></div><p class="small" style="margin:-4px 0 14px">Акаунт з телефоном <b>${esc(ph)}</b> уже є — введіть пароль.</p>${hid(ph)}
+      <label>Пароль<input name="password" type="password" required autocomplete="current-password"></label>${BTN('Увійти')}
+      <p class="small" style="margin:10px 0 0">Забули пароль? Попросіть його у свого керівника або менеджера «Гарячої Точки».</p>${BACK}`,
+      async f => done(await call({ action:'login', phone:ph, password:f.password.value })), 'input[name=password]');
+  }
+  function claimStep(ph){
+    step(`<div class="hd"><b>Захистіть свій акаунт</b></div><p class="small" style="margin:-4px 0 14px">Акаунт з телефоном <b>${esc(ph)}</b> уже є, але без пароля. Підтвердіть пошту, з якою реєструвались, і придумайте пароль.</p>${hid(ph)}
+      <label>Пошта<input name="email" type="email" required autocomplete="email"></label>
+      <label>Новий пароль<input name="password" type="text" required autocomplete="new-password" minlength="4"></label>${PASS_WARN}${BTN('Зберегти і увійти')}${BACK}`,
+      async f => { if(f.password.value.length < 4) throw new Error('Пароль — щонайменше 4 символи');
+        done(await call({ action:'claim', phone:ph, email:f.email.value, password:f.password.value })); }, 'input[name=email]');
+  }
+  function regStep(ph){
+    step(`<div class="hd"><b>Реєстрація</b></div><p class="small" style="margin:-4px 0 14px">Телефон: <b>${esc(ph)}</b></p>${hid(ph)}
+      <label>ПІБ<input name="name" required autocomplete="name"></label>
+      <label>Пошта<input name="email" type="email" required autocomplete="email"></label>
+      <label>Придумайте пароль<input name="password" type="text" required autocomplete="new-password" minlength="4"></label>${PASS_WARN}${BTN('Зареєструватися')}${BACK}`,
+      async f => {
+        if(f.name.value.trim().length < 3) throw new Error('Вкажіть ПІБ');
+        if(f.password.value.length < 4) throw new Error('Пароль — щонайменше 4 символи');
+        const w = await proxyCall({ action:'register', phone:ph, name:f.name.value.trim(), email:f.email.value.trim(), password:f.password.value, profile:{ name:f.name.value.trim(), email:f.email.value.trim(), phone:ph } });
+        if(w.status === 409 && /телефон/i.test(w.data?.error?.message || '')) return loginStep(ph);
+        if(w.status === 403 && /закрито/i.test(w.data?.error?.message || '')) return gate('closed');
+        if(w.status !== 200) throw new Error(w.data?.error?.message || 'Не вдалося зареєструватися');
+        done(w.data);
+      }, 'input[name=name]');
+  }
+  phoneStep('');
 }
 function meShow(){
   const n = S.me?.name || (ls.get('hpuser') || {}).name || ''; if(!n) return;
