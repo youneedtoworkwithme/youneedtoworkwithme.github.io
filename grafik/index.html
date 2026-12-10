@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мій графік</title>
+<meta name="claude:search" content="Особиста сторінка запису на зустріч: гість обирає тип зустрічі, день і вільний час. Після входу різні люди бачать різне, а власник підтверджує заявки. Схоже на Calendly чи сторінку бронювання.">
+<meta name="theme-color" content="#1f2a3d">
+<style>
+  :root{
+    --bg:#f5f3ef; --card:#ffffff; --ink:#1c2230; --muted:#6b7280; --line:#e7e3dc;
+    --accent:#1f6f5c; --accent-ink:#ffffff; --accent-soft:#e3f1ec;
+    --warn:#b45309; --warn-soft:#fdf2e3; --bad:#b42318;
+    --hero1:#1f2a3d; --hero2:#2c4a5e; --hero-ink:#ffffff;
+    --radius:18px; --shadow:0 1px 2px rgba(20,20,30,.05),0 8px 24px rgba(20,20,30,.06);
+  }
+  body.role-gf{
+    --bg:#fff6f3; --accent:#d9486b; --accent-soft:#fde4ea; --line:#f6dcd6;
+    --hero1:#ff8a8a; --hero2:#c86dd7;
+  }
+  body.role-friend{ --accent:#2f5fd0; --accent-soft:#e6edfc; --hero1:#1e3a8a; --hero2:#2f5fd0; }
+  body.role-me{ --accent:#7c3aed; --accent-soft:#efe7fd; --hero1:#1b1530; --hero2:#3b2a6b; }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; line-height:1.4}
+  button{font:inherit; cursor:pointer}
+  .wrap{max-width:760px; margin:0 auto; padding:0 16px 48px}
+
+  /* верх */
+  .hero{background:linear-gradient(135deg,var(--hero1),var(--hero2)); color:var(--hero-ink);
+    padding:calc(14px + env(safe-area-inset-top)) 0 64px; position:relative; overflow:hidden}
+  body.role-gf .hero::after{content:"♥ ♥ ♥"; position:absolute; right:-10px; bottom:-18px; font-size:90px; opacity:.12; letter-spacing:-12px; transform:rotate(-12deg)}
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .brand{font-weight:600; opacity:.85; font-size:14px; letter-spacing:.02em}
+  .chip{display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.16); color:#fff; border:1px solid rgba(255,255,255,.25);
+    padding:8px 14px; border-radius:999px; font-size:14px; backdrop-filter:blur(6px)}
+  .chip:hover{background:rgba(255,255,255,.24)}
+  .hero h1{font-size:30px; line-height:1.15; margin:28px 0 6px; font-weight:700; letter-spacing:-.01em}
+  .hero p{margin:0; opacity:.85; font-size:16px; max-width:520px}
+
+  .stack{margin-top:-40px; display:grid; grid-template-columns:minmax(0,1fr); gap:16px; position:relative}
+  .card{min-width:0}
+  .card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px; border:1px solid var(--line)}
+  .card h2{font-size:18px; margin:0 0 4px}
+  .sub{color:var(--muted); font-size:14px; margin:0 0 16px}
+  .step-label{font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:600; margin:0 0 10px}
+
+  /* типи */
+  .types{display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:10px}
+  .type{display:flex; flex-direction:column; align-items:flex-start; gap:4px; text-align:left; padding:14px; border-radius:14px;
+    border:1.5px solid var(--line); background:#fff; transition:.15s}
+  .type:hover{border-color:var(--accent)}
+  .type.sel{border-color:var(--accent); background:var(--accent-soft)}
+  .type .ic{font-size:24px}
+  .type b{font-size:15px}
+  .type small{color:var(--muted); font-size:13px}
+  .badge{display:inline-block; font-size:11px; padding:2px 8px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-weight:600; margin-top:4px}
+  .badge.wait{background:var(--warn-soft); color:var(--warn)}
+
+  /* дні й слоти */
+  .days{max-width:100%; display:flex; gap:8px; overflow-x:auto; padding:2px 2px 10px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch}
+  .day{flex:0 0 auto; scroll-snap-align:start; min-width:68px; padding:10px 8px; border-radius:14px; border:1.5px solid var(--line); background:#fff; text-align:center}
+  .day .dw{font-size:12px; color:var(--muted); text-transform:capitalize}
+  .day .dn{font-size:20px; font-weight:700}
+  .day .dc{font-size:11px; color:var(--accent); font-weight:600}
+  .day.empty{opacity:.45}
+  .day.sel{border-color:var(--accent); background:var(--accent); color:#fff}
+  .day.sel .dw,.day.sel .dc{color:#fff}
+  .slots{display:grid; grid-template-columns:repeat(auto-fill,minmax(84px,1fr)); gap:8px; margin-top:6px}
+  .slot{padding:11px 0; border-radius:12px; border:1.5px solid var(--line); background:#fff; font-weight:600; font-variant-numeric:tabular-nums}
+  .slot:hover{border-color:var(--accent)}
+  .slot.sel{background:var(--accent); color:#fff; border-color:var(--accent)}
+  .none{color:var(--muted); font-size:14px; padding:10px 0}
+
+  /* форма */
+  .field{display:grid; gap:6px; margin-bottom:12px}
+  .field label{font-size:13px; font-weight:600}
+  .field input,.field textarea{font:inherit; padding:12px 14px; border-radius:12px; border:1.5px solid var(--line); background:#fff; color:var(--ink); width:100%}
+  .field input:focus,.field textarea:focus{outline:none; border-color:var(--accent)}
+  .hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+  .summary{background:var(--accent-soft); border-radius:14px; padding:12px 14px; margin-bottom:14px; font-size:15px}
+  .btn{display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:14px 20px; border-radius:14px; border:0; background:var(--accent); color:var(--accent-ink); font-weight:700; font-size:16px; width:100%}
+  .btn:disabled{opacity:.6}
+  .btn.ghost{background:transparent; color:var(--accent); border:1.5px solid var(--accent)}
+  .btn.small{width:auto; padding:9px 14px; font-size:14px; border-radius:10px}
+  .row{display:flex; gap:8px; flex-wrap:wrap}
+  .err{color:var(--bad); font-size:14px; margin-top:10px}
+  .done{text-align:center; padding:10px 0}
+  .done .big{font-size:48px}
+  .done h3{margin:6px 0 4px; font-size:20px}
+
+  /* агенда */
+  .tabs{max-width:100%; display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:6px}
+  .tab{flex:0 0 auto; padding:8px 14px; border-radius:999px; border:1.5px solid var(--line); background:#fff; font-size:14px; text-transform:capitalize}
+  .tab.sel{background:var(--accent); color:#fff; border-color:var(--accent)}
+  .item{display:flex; gap:12px; padding:12px 0; border-bottom:1px solid var(--line)}
+  .item:last-child{border-bottom:0}
+  .item .t{flex:0 0 64px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--accent); font-size:15px}
+  .item .w{flex:1; min-width:0}
+  .item .w b{display:block; font-weight:600; overflow-wrap:anywhere}
+  .item .w small{color:var(--muted)}
+  .task{display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px solid var(--line)}
+  .task:last-child{border-bottom:0}
+  .dot{flex:0 0 10px; height:10px; border-radius:50%; margin-top:6px; background:#cbd5e1}
+  .dot.p4{background:#dc2626}.dot.p3{background:#f59e0b}.dot.p2{background:#3b82f6}
+  .task .w{flex:1}
+  .task small{color:var(--muted)}
+  .task small.late{color:var(--bad); font-weight:600}
+  .section-title{display:flex; justify-content:space-between; align-items:baseline; margin:4px 0 6px}
+  .section-title h3{margin:0; font-size:15px}
+  .muted{color:var(--muted); font-size:14px}
+
+  /* заявки */
+  .req{border:1.5px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:10px}
+  .req b{display:block}
+  .req .row{margin-top:10px}
+
+  /* вхід */
+  .modal{position:fixed; inset:0; background:rgba(15,18,28,.45); display:none; align-items:flex-end; justify-content:center; z-index:20; padding:16px}
+  .modal.open{display:flex}
+  .sheet{background:#fff; border-radius:22px; padding:22px; width:100%; max-width:420px; box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  @media (min-width:600px){ .modal{align-items:center} }
+  .demo{background:#fff8e6; border:1px dashed #e8c66a; color:#7a5a00; border-radius:14px; padding:10px 14px; font-size:13px}
+  .loading{color:var(--muted); font-size:14px; padding:8px 0}
+  .spin{display:inline-block; width:14px; height:14px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:sp .8s linear infinite; vertical-align:-2px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  footer{text-align:center; color:var(--muted); font-size:12px; margin-top:22px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand" id="brand">Мій графік</div>
+      <button class="chip" id="authBtn" type="button">Увійти</button>
+    </div>
+    <h1 id="title">Завантаження…</h1>
+    <p id="subtitle"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stack" id="stack">
+    <div class="card"><div class="loading"><span class="spin"></span> Завантажую графік…</div></div>
+  </div>
+  <footer id="foot"></footer>
+</main>
+
+<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <form class="sheet" id="loginForm" autocomplete="on">
+    <h2 id="loginTitle" style="margin:0 0 4px">Вхід</h2>
+    <p class="sub">Для тих, кому я дав логін</p>
+    <div class="field"><label for="lgLogin">Логін</label><input id="lgLogin" name="username" autocomplete="username" autocapitalize="none" required></div>
+    <div class="field"><label for="lgPass">Пароль</label><input id="lgPass" name="password" type="password" autocomplete="current-password" required></div>
+    <div class="err" id="lgErr" hidden></div>
+    <div class="row" style="margin-top:6px">
+      <button class="btn" type="submit" id="lgBtn">Увійти</button>
+      <button class="btn ghost" type="button" id="lgCancel">Скасувати</button>
+    </div>
+    <p class="muted" id="lgDemo" hidden style="margin:12px 0 0">Демо: <b>kohana</b>, <b>drug</b> або <b>taras</b>, пароль <b>1234</b></p>
+  </form>
+</div>
+
+<script>
+/* ======== НАЛАШТУВАННЯ ========
+   Встав сюди адресу вебзастосунку Apps Script (закінчується на /exec).
+   Поки порожньо, сайт працює в демо-режимі з вигаданими даними. */
+const API_URL = '';
+/* ============================== */
+
+const TZ = 'Europe/Kyiv';
+const DEMO = !API_URL;
+const ICONS = { meeting:'💼', gym:'🏋️', walk:'☕', call:'📞' };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k,v); } catch(e){} }
+};
+
+let state = { token: store.get('grafik_token'), info: null, type: null, days: [], dayIdx: 0, slot: null, agenda: null, agendaDay: 0 };
+
+/* ---------- API ---------- */
+async function api(action, data = {}) {
+  const payload = { action, token: state.token, ...data };
+  if (DEMO) return demoApi(payload);
+  const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) });
+  if (!res.ok) throw new Error('Сервер не відповідає (' + res.status + ')');
+  const json = await res.json();
+  if (json.error) throw new Error(json.error);
+  return json;
+}
+
+/* ---------- формат дат ---------- */
+const fmt = (d, o) => new Intl.DateTimeFormat('uk-UA', { timeZone: TZ, ...o }).format(new Date(d));
+const ymd = d => { const p = {}; new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(new Date(d)).forEach(x => p[x.type] = x.value); return `${p.year}-${p.month}-${p.day}`; };
+const todayStr = () => ymd(Date.now());
+const addDays = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
+function dayName(dateStr) {
+  const t = todayStr();
+  if (dateStr === t) return 'сьогодні';
+  if (dateStr === addDays(t, 1)) return 'завтра';
+  return fmt(dateStr + 'T12:00:00Z', { weekday: 'short', day: 'numeric', month: 'short' });
+}
+const hm = d => fmt(d, { hour: '2-digit', minute: '2-digit', hour12: false });
+const mins = n => n >= 60 ? (n % 60 ? `${Math.floor(n/60)} год ${n%60} хв` : `${n/60} год`) : `${n} хв`;
+
+/* ---------- старт ---------- */
+async function boot() {
+  try {
+    state.info = await api('init');
+    if (state.token && state.info.role === 'guest') { state.token = null; store.set('grafik_token', null); }
+  } catch (e) {
+    $('#title').textContent = 'Не вдалося завантажити';
+    $('#stack').innerHTML = `<div class="card"><p class="err">${esc(e.message)}</p><button class="btn" onclick="location.reload()">Спробувати ще раз</button></div>`;
+    return;
+  }
+  render();
+}
+
+function render() {
+  const i = state.info;
+  document.body.className = 'role-' + i.role;
+  $('#brand').textContent = i.name;
+  $('#authBtn').textContent = i.role === 'guest' ? 'Увійти' : `${i.userName || i.roleUa} · Вийти`;
+  if (i.role === 'gf') { $('#title').textContent = `Привіт, ${i.userName || 'кохана'} ♥`; $('#subtitle').textContent = 'Ось що в мене найближчим часом. Можеш одразу забронювати мене для себе.'; }
+  else if (i.role === 'me') { $('#title').textContent = 'Пульт'; $('#subtitle').textContent = 'Заявки, твій тиждень і запис від свого імені.'; }
+  else if (i.role !== 'guest') { $('#title').textContent = `Привіт, ${i.userName}!`; $('#subtitle').textContent = 'Обирай, що робимо, і зручний час.'; }
+  else { $('#title').textContent = i.name; $('#subtitle').textContent = i.subtitle; }
+
+  const parts = [];
+  if (DEMO) parts.push(`<div class="demo">Демо-режим: дані вигадані. Справжні з'являться, коли в коді буде адреса Apps Script.</div>`);
+  if (i.role === 'me') parts.push(`<div class="card" id="reqCard"><h2>Заявки</h2><div class="loading"><span class="spin"></span> Завантажую…</div></div>`);
+  if (i.role === 'me' || i.role === 'gf') parts.push(`<div class="card" id="agendaCard"><h2>${i.role === 'gf' ? 'Мій тиждень' : 'Твій тиждень'}</h2><div class="loading"><span class="spin"></span> Завантажую календар і справи…</div></div>`);
+  parts.push(`<div class="card" id="bookCard"></div>`);
+  $('#stack').innerHTML = parts.join('');
+  $('#foot').textContent = i.role === 'guest' ? 'Записуючись, ви бачите лише мій вільний час.' : '';
+  renderBooking();
+  if (i.role === 'me') loadRequests();
+  if (i.role === 'me' || i.role === 'gf') loadAgenda();
+}
+
+/* ---------- запис ---------- */
+function renderBooking() {
+  const i = state.info, card = $('#bookCard');
+  if (!i.types.length) { card.innerHTML = `<h2>Запис</h2><p class="muted">Поки немає варіантів для запису.</p>`; return; }
+  card.innerHTML = `
+    <h2>${i.role === 'gf' ? 'Забронювати мене' : 'Записатися'}</h2>
+    <p class="sub">Оберіть, на що, а потім день і час</p>
+    <p class="step-label">1. Що</p>
+    <div class="types">${i.types.map(t => `
+      <button type="button" class="type ${state.type && state.type.id === t.id ? 'sel' : ''}" data-type="${esc(t.id)}">
+        <span class="ic">${ICONS[t.id] || '📅'}</span>
+        <b>${esc(t.name)}</b>
+        <small>${mins(t.minutes)}${t.desc ? ' · ' + esc(t.desc) : ''}</small>
+        <span class="badge ${t.instant ? '' : 'wait'}">${t.instant ? 'одразу в календар' : 'після підтвердження'}</span>
+      </button>`).join('')}
+    </div>
+    <div id="whenBox"></div>
+    <div id="formBox"></div>`;
+  card.querySelectorAll('[data-type]').forEach(b => b.onclick = () => pickType(b.dataset.type));
+  if (state.type) renderWhen();
+}
+
+async function pickType(id) {
+  state.type = state.info.types.find(t => t.id === id);
+  state.slot = null; state.days = [];
+  renderBooking();
+  $('#whenBox').innerHTML = `<p class="step-label" style="margin-top:18px">2. Коли</p><div class="loading"><span class="spin"></span> Шукаю вільний час…</div>`;
+  try {
+    const r = await api('slots', { typeId: id });
+    state.days = r.days;
+    const first = state.days.findIndex(d => d.slots.length);
+    state.dayIdx = first < 0 ? 0 : first;
+    renderWhen();
+    $('#whenBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) {
+    $('#whenBox').innerHTML = `<p class="err">${esc(e.message)}</p>`;
+  }
+}
+
+function renderWhen() {
+  const box = $('#whenBox'); if (!box) return;
+  if (!state.days.length) { box.innerHTML = ''; return; }
+  const d = state.days[state.dayIdx];
+  box.innerHTML = `
+    <p class="step-label" style="margin-top:18px">2. Коли</p>
+    <div class="days">${state.days.map((x, k) => {
+      const dt = x.date + 'T12:00:00Z';
+      return `<button type="button" class="day ${k === state.dayIdx ? 'sel' : ''} ${x.slots.length ? '' : 'empty'}" data-day="${k}">
+        <div class="dw">${x.date === todayStr() ? 'сьогодні' : x.date === addDays(todayStr(),1) ? 'завтра' : fmt(dt, { weekday:'short' })}</div>
+        <div class="dn">${fmt(dt, { day:'numeric' })}</div>
+        <div class="dc">${x.slots.length ? x.slots.length + ' вільн.' : '—'}</div></button>`; }).join('')}
+    </div>
+    ${d.slots.length
+      ? `<div class="slots">${d.slots.map((s, k) => `<button type="button" class="slot ${state.slot && state.slot.start === s.start ? 'sel' : ''}" data-slot="${k}">${esc(s.label)}</button>`).join('')}</div>`
+      : `<p class="none">У цей день вільного часу немає. Подивіться інші дні.</p>`}`;
+  box.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { state.dayIdx = +b.dataset.day; state.slot = null; renderWhen(); $('#formBox').innerHTML = ''; });
+  box.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => { state.slot = d.slots[+b.dataset.slot]; renderWhen(); renderForm(); });
+}
+
+function renderForm() {
+  const i = state.info, t = state.type, s = state.slot, box = $('#formBox');
+  const logged = i.role !== 'guest';
+  const end = new Date(new Date(s.start).getTime() + t.minutes * 60000);
+  box.innerHTML = `
+    <p class="step-label" style="margin-top:18px">3. Підтвердження</p>
+    <div class="summary"><b>${esc(t.name)}</b><br>${dayName(state.days[state.dayIdx].date)}, ${hm(s.start)}–${hm(end)}</div>
+    <form id="bookForm" novalidate>
+      ${logged ? '' : `<div class="field"><label for="bName">Ваше ім'я</label><input id="bName" autocomplete="name" required maxlength="80"></div>
+      <div class="field"><label for="bContact">Телефон, Telegram або пошта</label><input id="bContact" autocomplete="tel" required maxlength="120" placeholder="+380… або @нік"></div>`}
+      <div class="field"><label for="bComment">${logged ? 'Коментар (необовʼязково)' : 'Коротко, про що (необовʼязково)'}</label><textarea id="bComment" rows="2" maxlength="500"></textarea></div>
+      <div class="hp" aria-hidden="true"><input id="bSite" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" type="submit" id="bBtn">${t.instant ? 'Записатися' : 'Надіслати заявку'}</button>
+      <div class="err" id="bErr" hidden></div>
+    </form>`;
+  $('#bookForm').onsubmit = submitBooking;
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function submitBooking(ev) {
+  ev.preventDefault();
+  const logged = state.info.role !== 'guest';
+  const name = logged ? state.info.userName : $('#bName').value.trim();
+  const contact = logged ? '' : $('#bContact').value.trim();
+  const err = $('#bErr'); err.hidden = true;
+  if (!logged && (!name || !contact)) { err.textContent = "Вкажіть ім'я і контакт"; err.hidden = false; return; }
+  const btn = $('#bBtn'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Надсилаю…';
+  try {
+    const r = await api('book', { typeId: state.type.id, start: state.slot.start, name, contact, comment: $('#bComment').value.trim(), website: $('#bSite').value });
+    const booked = r.status === 'booked';
+    $('#bookCard').innerHTML = `<div class="done">
+      <div class="big">${booked ? '✅' : '📨'}</div>
+      <h3>${booked ? 'Записано!' : 'Заявку надіслано'}</h3>
+      <p class="muted">${esc(state.type.name)}, ${dayName(state.days[state.dayIdx].date)} о ${hm(state.slot.start)}.<br>
+      ${booked ? 'Подія вже в календарі.' : 'Я підтверджу й напишу вам.'}</p>
+      <button class="btn ghost" type="button" id="again" style="margin-top:10px">Записатися ще</button></div>`;
+    $('#again').onclick = () => { state.type = null; state.slot = null; state.days = []; renderBooking(); };
+    if (state.info.role === 'me') loadRequests();
+    if (state.info.role === 'me' || state.info.role === 'gf') loadAgenda();
+  } catch (e) {
+    err.textContent = e.message; err.hidden = false;
+    btn.disabled = false; btn.textContent = state.type.instant ? 'Записатися' : 'Надіслати заявку';
+    if (/зайняли/.test(e.message)) pickType(state.type.id);
+  }
+}
+
+/* ---------- агенда (дівчина і я) ---------- */
+async function loadAgenda() {
+  try { state.agenda = await api('agenda'); renderAgenda(); }
+  catch (e) { $('#agendaCard').innerHTML = `<h2>Тиждень</h2><p class="err">${esc(e.message)}</p>`; }
+}
+
+function renderAgenda() {
+  const card = $('#agendaCard'); if (!card) return;
+  const { events, tasks } = state.agenda, t0 = todayStr();
+  const days = Array.from({ length: 7 }, (_, k) => addDays(t0, k));
+  const sel = days[state.agendaDay];
+  const dayEvents = events.filter(e => e.allDay ? (ymd(e.start) <= sel && ymd(new Date(new Date(e.end).getTime() - 1)) >= sel) : ymd(e.start) === sel)
+    .sort((a, b) => (b.allDay - a.allDay) || a.start.localeCompare(b.start));
+  const taskDay = x => x.due ? (x.due.length > 10 ? ymd(x.due) : x.due) : null;
+  const dayTasks = tasks.filter(x => { const d = taskDay(x); return sel === t0 ? (d && d <= t0) : d === sel; });
+  const noDate = tasks.filter(x => !x.due);
+  const taskRow = x => {
+    const d = taskDay(x), late = d && d < t0;
+    const when = x.due && x.due.length > 10 ? hm(x.due) : '';
+    return `<div class="task"><span class="dot p${x.priority}"></span><div class="w">${esc(x.content)}
+      ${late ? `<br><small class="late">прострочено · ${esc(dayName(d))}</small>` : when ? `<br><small>${when}</small>` : ''}</div></div>`;
+  };
+  card.innerHTML = `
+    <h2>${state.info.role === 'gf' ? 'Мій тиждень' : 'Твій тиждень'}</h2>
+    <p class="sub">Календар і справи, оновлюється саме</p>
+    <div class="tabs">${days.map((d, k) => `<button type="button" class="tab ${k === state.agendaDay ? 'sel' : ''}" data-ad="${k}">${esc(dayName(d))}</button>`).join('')}</div>
+    <div class="section-title"><h3>Події</h3><span class="muted">${dayEvents.length || ''}</span></div>
+    ${dayEvents.length ? dayEvents.map(e => `<div class="item"><div class="t">${e.allDay ? 'весь день' : hm(e.start)}</div>
+      <div class="w"><b>${esc(e.title || 'Без назви')}</b>${e.allDay ? '' : `<small>до ${hm(e.end)}${e.location ? ' · ' + esc(e.location) : ''}</small>`}</div></div>`).join('')
+      : `<p class="muted">Вільний день${state.info.role === 'gf' ? ' 🙂' : ''}</p>`}
+    <div class="section-title" style="margin-top:14px"><h3>Справи${sel === t0 ? ' на сьогодні' : ''}</h3><span class="muted">${dayTasks.length || ''}</span></div>
+    ${dayTasks.length ? dayTasks.map(taskRow).join('') : `<p class="muted">${tasks.length ? 'Нічого на цей день' : 'Справ із Todoist поки немає'}</p>`}
+    ${noDate.length && sel === t0 ? `<details style="margin-top:10px"><summary class="muted">Без дати: ${noDate.length}</summary>${noDate.map(taskRow).join('')}</details>` : ''}`;
+  card.querySelectorAll('[data-ad]').forEach(b => b.onclick = () => { state.agendaDay = +b.dataset.ad; renderAgenda(); });
+}
+
+/* ---------- заявки (я) ---------- */
+async function loadRequests() {
+  const card = $('#reqCard'); if (!card) return;
+  try {
+    const { requests } = await api('requests');
+    card.innerHTML = `<h2>Заявки</h2>` + (requests.length
+      ? `<p class="sub">Чекають твого рішення: ${requests.length}</p>` + requests.map(r => `
+        <div class="req"><b>${esc(r.type)} · ${esc(dayName(ymd(r.start)))}, ${hm(r.start)}–${hm(r.end)}</b>
+          <span class="muted">${esc(r.name)} (${esc(r.role)})${r.contact ? ' · ' + esc(r.contact) : ''}</span>
+          ${r.comment ? `<div style="margin-top:6px">${esc(r.comment)}</div>` : ''}
+          <div class="row"><button class="btn small" data-ok="${esc(r.id)}">Підтвердити</button><button class="btn small ghost" data-no="${esc(r.id)}">Відхилити</button></div></div>`).join('')
+      : `<p class="muted">Нових заявок немає.</p>`);
+    card.querySelectorAll('[data-ok],[data-no]').forEach(b => b.onclick = async () => {
+      b.disabled = true;
+      try { await api('decide', { id: b.dataset.ok || b.dataset.no, approve: !!b.dataset.ok }); loadRequests(); loadAgenda(); }
+      catch (e) { alertBox(e.message); b.disabled = false; }
+    });
+  } catch (e) { card.innerHTML = `<h2>Заявки</h2><p class="err">${esc(e.message)}</p>`; }
+}
+function alertBox(msg) { const c = $('#reqCard'); if (c) c.insertAdjacentHTML('beforeend', `<p class="err">${esc(msg)}</p>`); }
+
+/* ---------- вхід ---------- */
+$('#authBtn').onclick = () => {
+  if (state.info && state.info.role !== 'guest') { state.token = null; store.set('grafik_token', null); state.type = null; state.days = []; boot(); return; }
+  $('#lgErr').hidden = true; $('#lgDemo').hidden = !DEMO;
+  $('#loginModal').classList.add('open'); setTimeout(() => $('#lgLogin').focus(), 50);
+};
+$('#lgCancel').onclick = () => $('#loginModal').classList.remove('open');
+$('#loginModal').onclick = e => { if (e.target.id === 'loginModal') $('#loginModal').classList.remove('open'); };
+$('#loginForm').onsubmit = async e => {
+  e.preventDefault();
+  const btn = $('#lgBtn'); btn.disabled = true;
+  try {
+    const r = await api('login', { login: $('#lgLogin').value, password: $('#lgPass').value });
+    state.token = r.token; store.set('grafik_token', r.token);
+    $('#loginModal').classList.remove('open'); $('#lgPass').value = '';
+    state.type = null; state.days = []; state.agendaDay = 0;
+    await boot();
+  } catch (err) { $('#lgErr').textContent = err.message; $('#lgErr').hidden = false; }
+  btn.disabled = false;
+};
+
+/* ======== ДЕМО-ДАНІ (працюють, лише поки API_URL порожній) ======== */
+const DEMO_USERS = { kohana: ['gf', 'Кохана'], drug: ['friend', 'Андрій'], taras: ['me', 'Тарас'] };
+const DEMO_TYPES = [
+  { id:'meeting', name:'Ділова зустріч', minutes:60, desc:'Співпраця, замовлення, проєкт', vis:['*'], inst:['gf','me'] },
+  { id:'gym', name:'Зал разом', minutes:90, desc:'Тренування разом', vis:['gf','friend'], inst:['gf','friend','me'] },
+  { id:'walk', name:'Зустрітись / погуляти', minutes:120, desc:'Кава, прогулянка', vis:['gf','friend','colleague'], inst:['gf','friend','me'] },
+  { id:'call', name:'Дзвінок', minutes:15, desc:'Коротко обговорити питання', vis:['*'], inst:['gf','friend','colleague','me'] }
+];
+const demoReq = [];
+function demoRole(tok) { const l = (tok || '').replace('demo.', ''); return DEMO_USERS[l] ? { role: DEMO_USERS[l][0], name: DEMO_USERS[l][1] } : { role: 'guest', name: '' }; }
+function demoTypes(role) { return DEMO_TYPES.filter(t => role === 'me' || t.vis.includes('*') || t.vis.includes(role)).map(t => ({ id:t.id, name:t.name, minutes:t.minutes, desc:t.desc, instant: role === 'me' || t.inst.includes(role) })); }
+function at(dateStr, h, m) { // київський час → Date (досить точно для демо)
+  const guess = new Date(`${dateStr}T${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:00Z`);
+  const off = new Date(guess.toLocaleString('en-US', { timeZone: TZ })) - new Date(guess.toLocaleString('en-US', { timeZone: 'UTC' }));
+  return new Date(guess.getTime() - off);
+}
+const DEMO_EVENTS = (() => {
+  const t = todayStr(), e = [];
+  e.push({ title:'Планірка з менеджерами', start: at(t,9,15), end: at(t,9,45) });
+  e.push({ title:'Постачальник Ekoplastik', start: at(addDays(t,1),14,0), end: at(addDays(t,1),15,0), location:'вул. Зелена, 238' });
+  e.push({ title:'Вечеря разом', start: at(addDays(t,1),19,30), end: at(addDays(t,1),21,0) });
+  e.push({ title:'Зал', start: at(addDays(t,2),11,0), end: at(addDays(t,2),12,30) });
+  e.push({ title:'Пара в коледжі', start: at(addDays(t,3),18,30), end: at(addDays(t,3),20,0) });
+  return e.map(x => ({ ...x, start: x.start.toISOString(), end: x.end.toISOString(), allDay:false, location: x.location || '' }));
+})();
+async function demoApi(p) {
+  await new Promise(r => setTimeout(r, 350));
+  const me = demoRole(p.token);
+  if (p.action === 'init') return { name:'Тарас Левицький', subtitle:'Оберіть, що вам потрібно, і зручний час', days:14, role: me.role, roleUa: { me:'я', gf:'дівчина', friend:'друг', guest:'гість' }[me.role], userName: me.name, types: demoTypes(me.role) };
+  if (p.action === 'login') {
+    const l = String(p.login || '').trim().toLowerCase();
+    if (!DEMO_USERS[l] || p.password !== '1234') throw new Error('Невірний логін або пароль');
+    return { token: 'demo.' + l, role: DEMO_USERS[l][0], name: DEMO_USERS[l][1] };
+  }
+  if (p.action === 'slots') {
+    const type = demoTypes(me.role).find(t => t.id === p.typeId); if (!type) throw new Error('Такого типу запису немає');
+    const hours = { 1:[18,30,22,0], 2:[18,30,22,0], 3:[18,30,22,0], 4:[18,30,22,0], 5:[18,30,22,0], 6:[10,0,21,0], 0:[10,0,21,0] };
+    const busy = DEMO_EVENTS.map(e => [new Date(e.start) - 9e5, new Date(e.end).getTime() + 9e5]).concat(demoReq.map(r => [r.s - 9e5, r.e + 9e5]));
+    const earliest = Date.now() + 3 * 3600e3, days = [];
+    for (let k = 0; k < 14; k++) {
+      const ds = addDays(todayStr(), k), wd = new Date(ds + 'T12:00:00Z').getUTCDay(), w = hours[wd], slots = [];
+      for (let t = at(ds, w[0], w[1]).getTime(); t + type.minutes * 6e4 <= at(ds, w[2], w[3]).getTime(); t += 30 * 6e4) {
+        if (t < earliest) continue;
+        if (busy.some(b => t < b[1] && t + type.minutes * 6e4 > b[0])) continue;
+        slots.push({ start: new Date(t).toISOString(), label: hm(t) });
+      }
+      days.push({ date: ds, weekday: (wd + 6) % 7, slots });
+    }
+    return { days };
+  }
+  if (p.action === 'book') {
+    const type = demoTypes(me.role).find(t => t.id === p.typeId);
+    const s = new Date(p.start).getTime(), e = s + type.minutes * 6e4;
+    if (type.instant) DEMO_EVENTS.push({ title: `${type.name} — ${p.name}`, start: new Date(s).toISOString(), end: new Date(e).toISOString(), allDay:false, location:'' });
+    else demoReq.push({ id: String(Date.now()), name: p.name, contact: p.contact, role: { guest:'гість' }[me.role] || me.role, type: type.name, comment: p.comment, s, e });
+    return { status: type.instant ? 'booked' : 'pending' };
+  }
+  if (p.action === 'agenda') {
+    if (!['me','gf'].includes(me.role)) throw new Error('Немає доступу');
+    const t = todayStr();
+    return { events: DEMO_EVENTS, tasks: [
+      { content:'Оплатити оренду', due: addDays(t,-1), priority:4 },
+      { content:'Подзвонити Юрію щодо рахунку', due: t, priority:3 },
+      { content:'Купити фільтр для котла', due: addDays(t,2), priority:1 },
+      { content:'Подарунок на свята', due: null, priority:2 }
+    ] };
+  }
+  if (p.action === 'requests') {
+    if (me.role !== 'me') throw new Error('Немає доступу');
+    const t = todayStr();
+    if (!demoReq.length) demoReq.push({ id:'d1', name:'Олег, ТОВ «БудМонтаж»', contact:'+380 67 000 00 00', role:'гість', type:'Ділова зустріч', comment:'Хочемо обговорити поставки на обʼєкт', s: at(addDays(t,4),19,0).getTime(), e: at(addDays(t,4),20,0).getTime() });
+    return { requests: demoReq.map(r => ({ ...r, start: new Date(r.s).toISOString(), end: new Date(r.e).toISOString() })) };
+  }
+  if (p.action === 'decide') {
+    const k = demoReq.findIndex(r => r.id === p.id); if (k < 0) throw new Error('Заявку не знайдено');
+    const r = demoReq.splice(k, 1)[0];
+    if (p.approve) DEMO_EVENTS.push({ title: `${r.type} — ${r.name}`, start: new Date(r.s).toISOString(), end: new Date(r.e).toISOString(), allDay:false, location:'' });
+    return { ok: true };
+  }
+  throw new Error('Невідома дія');
+}
+
+boot();
+</script>
+</body>
+</html>
