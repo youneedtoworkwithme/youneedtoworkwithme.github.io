@@ -172,7 +172,7 @@ const API_URL = '';
 
 const TZ = 'Europe/Kyiv';
 const DEMO = !API_URL;
-const ICONS = { meeting:'💼', gym:'🏋️', walk:'☕', call:'📞' };
+const ICONS = { meeting:'💼', gym:'🏋️', walk:'☕', call:'📞', work:'🗂️' };
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {
@@ -289,14 +289,14 @@ function renderWhen() {
     <p class="step-label" style="margin-top:18px">2. Коли</p>
     <div class="days">${state.days.map((x, k) => {
       const dt = x.date + 'T12:00:00Z';
-      return `<button type="button" class="day ${k === state.dayIdx ? 'sel' : ''} ${x.slots.length ? '' : 'empty'}" data-day="${k}">
+      return `<button type="button" class="day ${k === state.dayIdx ? 'sel' : ''} ${x.slots.length ? '' : 'empty'}" data-day="${k}" ${x.holiday ? `title="${esc(x.holiday)}"` : ''}>
         <div class="dw">${x.date === todayStr() ? 'сьогодні' : x.date === addDays(todayStr(),1) ? 'завтра' : fmt(dt, { weekday:'short' })}</div>
         <div class="dn">${fmt(dt, { day:'numeric' })}</div>
-        <div class="dc">${x.slots.length ? x.slots.length + ' вільн.' : '—'}</div></button>`; }).join('')}
+        <div class="dc">${x.slots.length ? x.slots.length + ' вільн.' : x.holiday ? 'свято' : '—'}</div></button>`; }).join('')}
     </div>
     ${d.slots.length
       ? `<div class="slots">${d.slots.map((s, k) => `<button type="button" class="slot ${state.slot && state.slot.start === s.start ? 'sel' : ''}" data-slot="${k}">${esc(s.label)}</button>`).join('')}</div>`
-      : `<p class="none">У цей день вільного часу немає. Подивіться інші дні.</p>`}`;
+      : `<p class="none">${d.holiday ? esc(d.holiday) + '. ' : ''}У цей день вільного часу немає. Подивіться інші дні.</p>`}`;
   box.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { state.dayIdx = +b.dataset.day; state.slot = null; renderWhen(); $('#formBox').innerHTML = ''; });
   box.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => { state.slot = d.slots[+b.dataset.slot]; renderWhen(); renderForm(); });
 }
@@ -431,7 +431,8 @@ const DEMO_TYPES = [
   { id:'meeting', name:'Ділова зустріч', minutes:60, desc:'Співпраця, замовлення, проєкт', vis:['*'], inst:['gf','me'] },
   { id:'gym', name:'Зал разом', minutes:90, desc:'Тренування разом', vis:['gf','friend'], inst:['gf','friend','me'] },
   { id:'walk', name:'Зустрітись / погуляти', minutes:120, desc:'Кава, прогулянка', vis:['gf','friend','colleague'], inst:['gf','friend','me'] },
-  { id:'call', name:'Дзвінок', minutes:15, desc:'Коротко обговорити питання', vis:['*'], inst:['gf','friend','colleague','me'] }
+  { id:'call', name:'Дзвінок', minutes:15, desc:'Коротко обговорити питання', vis:['*'], inst:['gf','friend','colleague','me'] },
+  { id:'work', name:'Робоча зустріч', minutes:30, desc:'Робоче питання по магазину', vis:['colleague'], inst:['colleague','me'] }
 ];
 const demoReq = [];
 function demoRole(tok) { const l = (tok || '').replace('demo.', ''); return DEMO_USERS[l] ? { role: DEMO_USERS[l][0], name: DEMO_USERS[l][1] } : { role: 'guest', name: '' }; }

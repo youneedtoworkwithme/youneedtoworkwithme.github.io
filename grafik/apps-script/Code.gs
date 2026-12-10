@@ -85,7 +85,9 @@ function settings_() {
     buffer: Number(m['Пауза між зустрічами, хв']) >= 0 ? Number(m['Пауза між зустрічами, хв']) : 15,
     hours: hours,
     email: String(m['Сповіщення на пошту'] || 'так').toLowerCase().indexOf('так') === 0,
-    hidden: String(m['Приховане слово'] || '#приват').trim()
+    hidden: String(m['Приховане слово'] || '#приват').trim(),
+    holidayMode: String(m['Свята'] || 'як вихідний').toLowerCase(),
+    holidayCal: String(m['Календар свят'] || 'uk.ukrainian#holiday@group.v.calendar.google.com').trim()
   };
 }
 
@@ -104,7 +106,8 @@ function types_() {
       minutes: Number(r[2]) || 60,
       visible: rolesList_(r[3]),
       instant: rolesList_(r[4]),
-      desc: String(r[5] || '')
+      desc: String(r[5] || ''),
+      hours: String(r[6] || '').trim()
     };
   });
 }
@@ -114,7 +117,7 @@ function typesFor_(role) {
     return role === 'me' || t.visible.indexOf('*') >= 0 || t.visible.indexOf(role) >= 0;
   }).map(function (t) {
     return {
-      id: t.id, name: t.name, minutes: t.minutes, desc: t.desc,
+      id: t.id, name: t.name, minutes: t.minutes, desc: t.desc, hours: t.hours,
       instant: role === 'me' || t.instant.indexOf('*') >= 0 || t.instant.indexOf(role) >= 0
     };
   });
@@ -228,6 +231,42 @@ function at_(dateStr, hm) {
   return Utilities.parseDate(dateStr + ' ' + hm, TZ, 'yyyy-MM-dd HH:mm');
 }
 
+/* Свої години типу: "будні: 07:30-08:30, 18:30-22:00; вихідні: 10:00-21:00; свята: 11:00-15:00".
+   Мітки: будні, вихідні, щодня, свята, пн, вт, ср, чт, пт, сб, нд. Порожньо означає загальні години з «Налаштувань». */
+var DAY_LABELS = { 'пн': [0], 'вт': [1], 'ср': [2], 'чт': [3], 'пт': [4], 'сб': [5], 'нд': [6],
+  'будні': [0, 1, 2, 3, 4], 'вихідні': [5, 6], 'щодня': [0, 1, 2, 3, 4, 5, 6] };
+
+function windowsFor_(type, s, wd, holiday) {
+  if (holiday && s.holidayMode.indexOf('без') === 0) return '';
+  var useWd = holiday && s.holidayMode.indexOf('як вихідн') === 0 ? 6 : wd;
+  if (!type.hours) return s.hours[useWd];
+  var byDay = {}, holidayText = null;
+  type.hours.split(';').forEach(function (seg) {
+    var i = seg.indexOf(':');
+    if (i < 0) return;
+    var label = seg.slice(0, i).trim().toLowerCase(), win = seg.slice(i + 1).trim();
+    if (label === 'свята') { holidayText = win; return; }
+    label.split(/[,\s]+/).forEach(function (l) { (DAY_LABELS[l] || []).forEach(function (d) { byDay[d] = win; }); });
+  });
+  if (holiday && holidayText !== null) return holidayText;
+  return byDay[useWd] || '';
+}
+
+function holidays_(from, to, s) {
+  var out = {};
+  if (s.holidayMode.indexOf('не врах') === 0 || !s.holidayCal) return out;
+  try {
+    var cal = CalendarApp.getCalendarById(s.holidayCal) || CalendarApp.subscribeToCalendar(s.holidayCal, { hidden: true });
+    cal.getEvents(from, to).forEach(function (ev) {
+      if (/observance|пам.?ятн|пам'ятн/i.test(ev.getDescription() || '')) return;
+      var d = ev.getAllDayStartDate ? ev.getAllDayStartDate() : ev.getStartTime();
+      var key = Utilities.formatDate(d, TZ, 'yyyy-MM-dd');
+      out[key] = ev.getTitle();
+    });
+  } catch (e) {}
+  return out;
+}
+
 function busy_(from, to, s) {
   var buf = s.buffer * 60000;
   var list = [];
@@ -256,6 +295,7 @@ function freeSlots_(type, s) {
   var noon = Utilities.parseDate(todayStr + ' 12:00', TZ, 'yyyy-MM-dd HH:mm').getTime();
   var rangeEnd = new Date(noon + (s.days + 1) * 86400000);
   var busy = busy_(now, rangeEnd, s);
+  var hol = holidays_(new Date(noon - 86400000), rangeEnd, s);
   var dur = type.minutes * 60000, step = s.step * 60000;
   var days = [];
   for (var d = 0; d < s.days; d++) {
@@ -263,7 +303,7 @@ function freeSlots_(type, s) {
     var dateStr = Utilities.formatDate(dayDate, TZ, 'yyyy-MM-dd');
     var wd = Number(Utilities.formatDate(dayDate, TZ, 'u')) - 1;
     var slots = [];
-    parseWindows_(s.hours[wd]).forEach(function (w) {
+    parseWindows_(windowsFor_(type, s, wd, !!hol[dateStr])).forEach(function (w) {
       var ws = at_(dateStr, w[0]).getTime(), we = at_(dateStr, w[1]).getTime();
       for (var t = ws; t + dur <= we; t += step) {
         if (t < earliest) continue;
@@ -271,7 +311,8 @@ function freeSlots_(type, s) {
         if (!clash) slots.push({ start: new Date(t).toISOString(), label: Utilities.formatDate(new Date(t), TZ, 'HH:mm') });
       }
     });
-    days.push({ date: dateStr, weekday: wd, slots: slots });
+    slots.sort(function (a, b) { return a.start < b.start ? -1 : 1; });
+    days.push({ date: dateStr, weekday: wd, holiday: hol[dateStr] || '', slots: slots });
   }
   return days;
 }
@@ -361,6 +402,11 @@ function apiAgenda_(me) {
       start: ev.getStartTime().toISOString(), end: ev.getEndTime().toISOString(),
       location: ev.getLocation() || ''
     };
+  });
+  var hol = holidays_(from, to, s);
+  Object.keys(hol).forEach(function (d) {
+    var st = Utilities.parseDate(d + ' 00:00', TZ, 'yyyy-MM-dd HH:mm');
+    events.push({ title: 'Свято: ' + hol[d], allDay: true, start: st.toISOString(), end: new Date(st.getTime() + 86400000).toISOString(), location: '' });
   });
   return { events: events, tasks: todoistTasks_(me, s) };
 }
