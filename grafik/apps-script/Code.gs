@@ -18,6 +18,7 @@ var SHEET_SETTINGS = 'Налаштування';
 var SHEET_TYPES = 'Типи записів';
 var SHEET_USERS = 'Користувачі';
 var SHEET_REQ = 'Заявки';
+var SHEET_NOTES = 'Записки';
 var TOKEN_DAYS = 30;
 
 var ROLE_FROM_UA = { 'я': 'me', 'дівчина': 'gf', 'друг': 'friend', 'колега': 'colleague', 'бізнес': 'business', 'гість': 'guest' };
@@ -43,6 +44,7 @@ function doPost(e) {
     if (a === 'agenda') return json_(apiAgenda_(me));
     if (a === 'requests') return json_(apiRequests_(me));
     if (a === 'decide') return json_(apiDecide_(me, body));
+    if (a === 'note') return json_(apiNote_(me, body));
     return json_({ error: 'Невідома дія' });
   } catch (err) {
     return json_({ error: String(err && err.message ? err.message : err) });
@@ -134,7 +136,8 @@ function users_() {
       pass: String(r[1] || ''),
       role: ROLE_FROM_UA[String(r[2] || '').trim().toLowerCase()] || '',
       name: String(r[3] || r[0] || '').trim(),
-      active: String(r[4] || 'так').toLowerCase().indexOf('ні') !== 0
+      active: String(r[4] || 'так').toLowerCase().indexOf('ні') !== 0,
+      greeting: String(r[6] || '').trim()
     };
   }).filter(function (u) { return u.login; });
 }
@@ -188,7 +191,7 @@ function userFromToken_(token) {
   if (!data.exp || data.exp < Date.now()) return guest;
   var u = users_().filter(function (x) { return x.login === data.l; })[0];
   if (!u || !u.active || !u.role) return guest; // вимкнув у таблиці — доступ одразу зникає
-  return { role: u.role, name: u.name, login: u.login };
+  return { role: u.role, name: u.name, login: u.login, greeting: u.greeting };
 }
 
 function apiLogin_(b) {
@@ -212,7 +215,7 @@ function apiInit_(me) {
   var s = settings_();
   return {
     name: s.name, subtitle: s.subtitle, days: s.days,
-    role: me.role, roleUa: ROLE_TO_UA[me.role], userName: me.name,
+    role: me.role, roleUa: ROLE_TO_UA[me.role], userName: me.name, greeting: me.greeting || '',
     types: typesFor_(me.role)
   };
 }
@@ -481,4 +484,24 @@ function onEditInstalled(e) {
   if (!(row[6] instanceof Date) || !(row[7] instanceof Date)) return;
   var id = createEvent_(row[5], row[2], String(row[3] || ''), String(row[8] || ''), row[4], row[6], row[7], row[0]);
   sh.getRange(e.range.getRow(), 11).setValue(id);
+}
+
+/* ---------------- записки від дівчини ---------------- */
+
+function apiNote_(me, b) {
+  if (me.role !== 'gf' && me.role !== 'me') return { error: 'Немає доступу' };
+  var text = clean_(b.text, 500);
+  if (!text) return { error: 'Напиши хоч слово' };
+  var cache = CacheService.getScriptCache(), key = 'notes_' + me.login;
+  var n = Number(cache.get(key) || 0);
+  if (n >= 20) return { error: 'Забагато записок за годину. Я вже читаю!' };
+  cache.put(key, String(n + 1), 3600);
+  var ss = ss_();
+  var sh = ss.getSheetByName(SHEET_NOTES) || ss.insertSheet(SHEET_NOTES);
+  if (sh.getLastRow() === 0) sh.appendRow(['Коли', 'Від кого', 'Записка']);
+  sh.appendRow([new Date(), me.name, text]);
+  try {
+    MailApp.sendEmail(Session.getEffectiveUser().getEmail(), '💌 Записка від ' + me.name, text + '\n\n(з сайту «Мій графік»)');
+  } catch (e) {}
+  return { ok: true };
 }

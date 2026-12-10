@@ -125,6 +125,14 @@
   .loading{color:var(--muted); font-size:14px; padding:8px 0}
   .spin{display:inline-block; width:14px; height:14px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:sp .8s linear infinite; vertical-align:-2px}
   @keyframes sp{to{transform:rotate(360deg)}}
+  .count{background:linear-gradient(135deg,var(--hero1),var(--hero2)); color:#fff; border-radius:16px; padding:16px 18px; margin:2px 0 16px; display:flex; align-items:center; gap:14px}
+  .count .bigc{font-size:26px; font-weight:800; line-height:1.1; font-variant-numeric:tabular-nums}
+  .count small{opacity:.9}
+  .count .hrt{font-size:34px; animation:beat 1.4s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+  .fly{position:fixed; bottom:-40px; color:#e8466b; font-size:22px; pointer-events:none; z-index:30; animation:fly 3.2s ease-in forwards; opacity:.9}
+  @keyframes fly{to{transform:translateY(-110vh) rotate(25deg); opacity:0}}
+  @media (prefers-reduced-motion:reduce){.fly,.count .hrt{animation:none!important}.fly{display:none}}
   footer{text-align:center; color:var(--muted); font-size:12px; margin-top:22px}
 </style>
 </head>
@@ -172,7 +180,14 @@ const API_URL = '';
 
 const TZ = 'Europe/Kyiv';
 const DEMO = !API_URL;
-const ICONS = { meeting:'💼', gym:'🏋️', walk:'☕', call:'📞', work:'🗂️' };
+const ICONS = { meeting:'💼', gym:'🏋️', walk:'☕', call:'📞', work:'🗂️', date:'💕' };
+const SWEET = [
+  'Я вже скучив. Обирай, коли бачимось ♥',
+  'Тут мій тиждень. Вкради з нього трохи часу для нас.',
+  'Тобі можна бронювати мене без черги.',
+  'Найприємніша зустріч тижня завжди з тобою.',
+  'Залиш записку, я прочитаю одразу.'
+];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {
@@ -225,7 +240,7 @@ function render() {
   document.body.className = 'role-' + i.role;
   $('#brand').textContent = i.name;
   $('#authBtn').textContent = i.role === 'guest' ? 'Увійти' : `${i.userName || i.roleUa} · Вийти`;
-  if (i.role === 'gf') { $('#title').textContent = `Привіт, ${i.userName || 'кохана'} ♥`; $('#subtitle').textContent = 'Ось що в мене найближчим часом. Можеш одразу забронювати мене для себе.'; }
+  if (i.role === 'gf') { $('#title').textContent = (i.greeting || `Привіт, ${i.userName || 'кохана'}`) + ' ♥'; $('#subtitle').textContent = SWEET[Math.floor(Math.random() * SWEET.length)]; hearts(); }
   else if (i.role === 'me') { $('#title').textContent = 'Пульт'; $('#subtitle').textContent = 'Заявки, твій тиждень і запис від свого імені.'; }
   else if (i.role !== 'guest') { $('#title').textContent = `Привіт, ${i.userName}!`; $('#subtitle').textContent = 'Обирай, що робимо, і зручний час.'; }
   else { $('#title').textContent = i.name; $('#subtitle').textContent = i.subtitle; }
@@ -234,10 +249,14 @@ function render() {
   if (DEMO) parts.push(`<div class="demo">Демо-режим: дані вигадані. Справжні з'являться, коли в коді буде адреса Apps Script.</div>`);
   if (i.role === 'me') parts.push(`<div class="card" id="reqCard"><h2>Заявки</h2><div class="loading"><span class="spin"></span> Завантажую…</div></div>`);
   if (i.role === 'me' || i.role === 'gf') parts.push(`<div class="card" id="agendaCard"><h2>${i.role === 'gf' ? 'Мій тиждень' : 'Твій тиждень'}</h2><div class="loading"><span class="spin"></span> Завантажую календар і справи…</div></div>`);
+  if (i.role === 'gf') parts.push(`<div class="card" id="noteCard"><h2>Записка для мене 💌</h2><p class="sub">Напиши що завгодно, мені прийде одразу</p>
+    <form id="noteForm"><div class="field"><textarea id="noteText" rows="3" maxlength="500" placeholder="Наприклад: купи мандаринки 🍊" aria-label="Текст записки"></textarea></div>
+    <button class="btn" type="submit" id="noteBtn">Надіслати</button><div class="err" id="noteErr" hidden></div></form></div>`);
   parts.push(`<div class="card" id="bookCard"></div>`);
   $('#stack').innerHTML = parts.join('');
   $('#foot').textContent = i.role === 'guest' ? 'Записуючись, ви бачите лише мій вільний час.' : '';
   renderBooking();
+  if (i.role === 'gf') $('#noteForm').onsubmit = sendNote;
   if (i.role === 'me') loadRequests();
   if (i.role === 'me' || i.role === 'gf') loadAgenda();
 }
@@ -250,7 +269,7 @@ function renderBooking() {
     <h2>${i.role === 'gf' ? 'Забронювати мене' : 'Записатися'}</h2>
     <p class="sub">Оберіть, на що, а потім день і час</p>
     <p class="step-label">1. Що</p>
-    <div class="types">${i.types.map(t => `
+    <div class="types">${[...i.types].sort((a, b) => (b.id === 'date') - (a.id === 'date')).map(t => `
       <button type="button" class="type ${state.type && state.type.id === t.id ? 'sel' : ''}" data-type="${esc(t.id)}">
         <span class="ic">${ICONS[t.id] || '📅'}</span>
         <b>${esc(t.name)}</b>
@@ -370,6 +389,7 @@ function renderAgenda() {
       ${late ? `<br><small class="late">прострочено · ${esc(dayName(d))}</small>` : when ? `<br><small>${when}</small>` : ''}</div></div>`;
   };
   card.innerHTML = `
+    ${state.info.role === 'gf' ? countdown(events) : ''}
     <h2>${state.info.role === 'gf' ? 'Мій тиждень' : 'Твій тиждень'}</h2>
     <p class="sub">Календар і справи, оновлюється саме</p>
     <div class="tabs">${days.map((d, k) => `<button type="button" class="tab ${k === state.agendaDay ? 'sel' : ''}" data-ad="${k}">${esc(dayName(d))}</button>`).join('')}</div>
@@ -381,6 +401,44 @@ function renderAgenda() {
     ${dayTasks.length ? dayTasks.map(taskRow).join('') : `<p class="muted">${tasks.length ? 'Нічого на цей день' : 'Справ із Todoist поки немає'}</p>`}
     ${noDate.length && sel === t0 ? `<details style="margin-top:10px"><summary class="muted">Без дати: ${noDate.length}</summary>${noDate.map(taskRow).join('')}</details>` : ''}`;
   card.querySelectorAll('[data-ad]').forEach(b => b.onclick = () => { state.agendaDay = +b.dataset.ad; renderAgenda(); });
+}
+
+/* ---------- мілота для дівчини ---------- */
+const norm = x => String(x || '').toLowerCase().replace(/['ʼ’`]/g, '');
+function countdown(events) {
+  const stem = norm(state.info.userName).slice(0, 4);
+  if (!stem) return '';
+  const now = Date.now();
+  const next = events.filter(e => new Date(e.end).getTime() > now && norm(e.title).includes(stem)).sort((a, b) => a.start.localeCompare(b.start))[0];
+  if (!next) return `<div class="count"><span class="hrt">♥</span><div><div class="bigc">Скоро побачимось?</div><small>Обери час унизу, я буду радий</small></div></div>`;
+  const start = new Date(next.start).getTime(), dStr = next.allDay ? next.start.slice(0, 10) : ymd(start);
+  let big;
+  if (start <= now) big = 'вже зараз!';
+  else if (dStr === todayStr()) big = next.allDay ? 'сьогодні!' : `сьогодні о ${hm(start)}`;
+  else {
+    const days = Math.round((new Date(dStr + 'T12:00:00Z') - new Date(todayStr() + 'T12:00:00Z')) / 864e5);
+    big = days === 1 ? (next.allDay ? 'завтра' : `завтра о ${hm(start)}`) : `через ${days} ${days < 5 ? 'дні' : 'днів'}`;
+  }
+  return `<div class="count"><span class="hrt">♥</span><div><small>До нашої зустрічі</small><div class="bigc">${esc(big)}</div><small>${esc(next.title)}</small></div></div>`;
+}
+function hearts() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const set = ['♥', '💕', '💗', '✨', '💖'];
+  for (let k = 0; k < 14; k++) {
+    const h = document.createElement('span');
+    h.className = 'fly'; h.textContent = set[k % set.length];
+    h.style.left = (5 + Math.random() * 90) + 'vw'; h.style.animationDelay = (Math.random() * 1.2) + 's';
+    h.style.fontSize = (16 + Math.random() * 18) + 'px';
+    document.body.appendChild(h); setTimeout(() => h.remove(), 4800);
+  }
+}
+async function sendNote(ev) {
+  ev.preventDefault();
+  const t = $('#noteText').value.trim(), err = $('#noteErr'), btn = $('#noteBtn');
+  err.hidden = true; if (!t) { err.textContent = 'Напиши хоч слово 🙂'; err.hidden = false; return; }
+  btn.disabled = true;
+  try { await api('note', { text: t }); $('#noteText').value = ''; btn.textContent = 'Надіслано ♥'; hearts(); setTimeout(() => { btn.textContent = 'Надіслати'; btn.disabled = false; }, 2500); }
+  catch (e) { err.textContent = e.message; err.hidden = false; btn.disabled = false; }
 }
 
 /* ---------- заявки (я) ---------- */
@@ -432,6 +490,7 @@ const DEMO_TYPES = [
   { id:'gym', name:'Зал разом', minutes:90, desc:'Тренування разом', vis:['gf','friend'], inst:['gf','friend','me'] },
   { id:'walk', name:'Зустрітись / погуляти', minutes:120, desc:'Кава, прогулянка', vis:['gf','friend','colleague'], inst:['gf','friend','me'] },
   { id:'call', name:'Дзвінок', minutes:15, desc:'Коротко обговорити питання', vis:['*'], inst:['gf','friend','colleague','me'] },
+  { id:'date', name:'Побачення', minutes:180, desc:'Вкради мене на вечір', vis:['gf'], inst:['gf'] },
   { id:'work', name:'Робоча зустріч', minutes:30, desc:'Робоче питання по магазину', vis:['colleague'], inst:['colleague','me'] }
 ];
 const demoReq = [];
@@ -446,7 +505,7 @@ const DEMO_EVENTS = (() => {
   const t = todayStr(), e = [];
   e.push({ title:'Планірка з менеджерами', start: at(t,9,15), end: at(t,9,45) });
   e.push({ title:'Постачальник Ekoplastik', start: at(addDays(t,1),14,0), end: at(addDays(t,1),15,0), location:'вул. Зелена, 238' });
-  e.push({ title:'Вечеря разом', start: at(addDays(t,1),19,30), end: at(addDays(t,1),21,0) });
+  e.push({ title:'Побачення з Коханою', start: at(addDays(t,2),19,0), end: at(addDays(t,2),22,0) });
   e.push({ title:'Зал', start: at(addDays(t,2),11,0), end: at(addDays(t,2),12,30) });
   e.push({ title:'Пара в коледжі', start: at(addDays(t,3),18,30), end: at(addDays(t,3),20,0) });
   return e.map(x => ({ ...x, start: x.start.toISOString(), end: x.end.toISOString(), allDay:false, location: x.location || '' }));
@@ -454,7 +513,7 @@ const DEMO_EVENTS = (() => {
 async function demoApi(p) {
   await new Promise(r => setTimeout(r, 350));
   const me = demoRole(p.token);
-  if (p.action === 'init') return { name:'Тарас Левицький', subtitle:'Оберіть, що вам потрібно, і зручний час', days:14, role: me.role, roleUa: { me:'я', gf:'дівчина', friend:'друг', guest:'гість' }[me.role], userName: me.name, types: demoTypes(me.role) };
+  if (p.action === 'init') return { name:'Тарас Левицький', subtitle:'Оберіть, що вам потрібно, і зручний час', days:14, role: me.role, roleUa: { me:'я', gf:'дівчина', friend:'друг', guest:'гість' }[me.role], userName: me.name, greeting: me.role === 'gf' ? 'Привіт, кохана' : '', types: demoTypes(me.role) };
   if (p.action === 'login') {
     const l = String(p.login || '').trim().toLowerCase();
     if (!DEMO_USERS[l] || p.password !== '1234') throw new Error('Невірний логін або пароль');
@@ -499,6 +558,7 @@ async function demoApi(p) {
     if (!demoReq.length) demoReq.push({ id:'d1', name:'Олег, ТОВ «БудМонтаж»', contact:'+380 67 000 00 00', role:'гість', type:'Ділова зустріч', comment:'Хочемо обговорити поставки на обʼєкт', s: at(addDays(t,4),19,0).getTime(), e: at(addDays(t,4),20,0).getTime() });
     return { requests: demoReq.map(r => ({ ...r, start: new Date(r.s).toISOString(), end: new Date(r.e).toISOString() })) };
   }
+  if (p.action === 'note') { if (me.role !== 'gf') throw new Error('Немає доступу'); return { ok: true }; }
   if (p.action === 'decide') {
     const k = demoReq.findIndex(r => r.id === p.id); if (k < 0) throw new Error('Заявку не знайдено');
     const r = demoReq.splice(k, 1)[0];
