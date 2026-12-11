@@ -179,7 +179,7 @@ const API_URL = '';
 /* ============================== */
 
 const TZ = 'Europe/Kyiv';
-const DEMO = !API_URL;
+const DEMO = !API_URL || /[?&]demo\b/.test(location.search);
 const ICONS = { meeting:'💼', gym:'🏋️', walk:'☕', call:'📞', work:'🗂️', date:'💕' };
 const SWEET = [
   'Я вже скучив. Обирай, коли бачимось ♥',
@@ -246,7 +246,7 @@ function render() {
   else { $('#title').textContent = i.name; $('#subtitle').textContent = i.subtitle; }
 
   const parts = [];
-  if (DEMO) parts.push(`<div class="demo">Демо-режим: дані вигадані. Справжні з'являться, коли в коді буде адреса Apps Script.</div>`);
+  if (DEMO) parts.push(`<div class="demo">Тестовий режим: дані вигадані, нічого нікуди не записується. Логіни: kohana, drug, taras, пароль 1234.</div>`);
   if (i.role === 'me') parts.push(`<div class="card" id="reqCard"><h2>Заявки</h2><div class="loading"><span class="spin"></span> Завантажую…</div></div>`);
   if (i.role === 'me' || i.role === 'gf') parts.push(`<div class="card" id="agendaCard"><h2>${i.role === 'gf' ? 'Мій тиждень' : 'Твій тиждень'}</h2><div class="loading"><span class="spin"></span> Завантажую календар і справи…</div></div>`);
   if (i.role === 'gf') parts.push(`<div class="card" id="noteCard"><h2>Записка для мене 💌</h2><p class="sub">Напиши що завгодно, мені прийде одразу</p>
