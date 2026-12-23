@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><title>Перегляд</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0E0F11"><link rel="icon" href="data:,">
+<style>html{background:#0E0F11;color:#f4f2ee;font:17px/1.5 system-ui,sans-serif}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;box-sizing:border-box}form{max-width:26rem;display:grid;gap:14px}p{margin:0}input,button{font:inherit;padding:13px 14px;border-radius:8px;border:1px solid #55585e;background:#1b1c1f;color:inherit;min-width:0}button{background:#f4f2ee;color:#0E0F11;border:0;font-weight:600}[hidden]{display:none}#w{width:26px;height:26px;border-radius:50%;border:3px solid #3a3d42;border-top-color:#f4f2ee;animation:o 1s linear infinite}@keyframes o{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){#w{animation:none}}</style></head>
+<body><div id="w" role="status" aria-label="Відкриваю"></div>
+<form id="f" hidden><p id="t">Сторінка відкривається лише за повним посиланням. Попроси його ще раз або встав сюди.</p><input id="i" aria-label="Повне посилання" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Повне посилання"><button>Відкрити</button></form>
+<script>(async()=>{
+/* Файли поруч зашифровані (AES-GCM). Ключ — частина адреси після #, браузер його нікуди не надсилає. */
+const $=i=>document.getElementById(i),stop=t=>{$("w").hidden=true;$("f").hidden=false;if(t)$("t").textContent=t};
+$("f").onsubmit=e=>{e.preventDefault();const m=$("i").value.trim().match(/(?:#|^)([\w-]{22})(?:~[\w-]*)?$/);if(!m)return stop("Це не повне посилання: у ньому має бути частина після знака #.");location.hash=m[1];location.reload()};
+addEventListener("hashchange",()=>{if(!window.__K)location.reload()});
+const m=location.hash.match(/^#([\w-]{22})(?:~([\w-]+))?$/);if(!m)return stop();
+if(!self.crypto||!crypto.subtle)return stop("Цей браузер не вміє відкрити сторінку. Відкрий посилання у Safari або Chrome.");
+let key;const dec=async(n,o)=>{let r;for(let k=0;;k++){try{r=await fetch("d/"+n,o);if(r.ok)break;throw r.status}catch(e){if(k>2)throw"net";await new Promise(f=>setTimeout(f,400*(k+1)))}}const b=await r.arrayBuffer();return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},key,b.slice(12))};
+const txt=async(n,o)=>new TextDecoder().decode(await dec(n,o));
+let C,page;try{key=await crypto.subtle.importKey("raw",Uint8Array.from(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")+"=="),c=>c.charCodeAt(0)),"AES-GCM",false,["decrypt"]);
+C=JSON.parse(await txt("0",{cache:"no-cache"}));const s=new URLSearchParams(location.search).get("s");page=await txt(C.p[s]||C.p.index)}catch(e){return stop(e=="net"?"Не завантажилось. Перевір інтернет і онови сторінку.":"Посилання неповне або вже не діє. Попроси нове.")}
+const K=window.__K=m[1],url={},wait={},blob=(d,t)=>URL.createObjectURL(new Blob([d],{type:t}));
+const get=p=>{p=p.split("?")[0];return wait[p]||=dec(C.f[p]).then(b=>url[p]=blob(b,p.endsWith("png")?"image/png":"image/webp")).catch(e=>{delete wait[p];throw e})};
+const S=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,"src");
+Object.defineProperty(HTMLImageElement.prototype,"src",{...S,set(v){v=String(v);if(!/^(foto|img)\//.test(v)){this.__s=0;return S.set.call(this,v)}
+ this.__s=v;const u=url[v.split("?")[0]];if(u)return S.set.call(this,u);get(v).then(u=>{if(this.__s==v)S.set.call(this,u)},()=>this.dispatchEvent(new Event("error")))}});
+/* Код сторінки: модулі посилаються один на одного через blob-адреси, порядок задає збирач */
+const J={};for(const [n,c] of C.j)J[n]=blob(c.replace(/"\.\/([\w-]+\.js)"/g,(_,f)=>'"'+J[f]+'"'),"text/javascript");
+window.__go=()=>{delete window.__go;
+ const put=i=>{const v=i.dataset.s;if(v&&i.__d!=v){i.__d=v;i.src=v}},io=new IntersectionObserver(L=>L.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);put(x.target)}}),{rootMargin:"500px"});
+ const see=i=>i.loading=="lazy"&&!url[i.dataset.s.split("?")[0]]?io.observe(i):put(i);
+ new MutationObserver(L=>{for(const r of L)for(const n of r.addedNodes)if(n.nodeType==1){if(n.matches("img[data-s]"))see(n);n.querySelectorAll("img[data-s]").forEach(see)}}).observe(document,{childList:true,subtree:true});
+ /* якорі гортають сторінку, а ключ лишається в адресі: її можна скопіювати й передати */
+ addEventListener("click",e=>{const a=e.target.closest?.("a[href^='#']");if(!a||e.defaultPrevented)return;e.preventDefault();document.getElementById(a.getAttribute("href").slice(1))?.scrollIntoView({behavior:"smooth"})});
+ history.replaceState(null,"",location.pathname+location.search+"#"+K);
+ if(m[2])addEventListener("load",()=>setTimeout(()=>document.getElementById(m[2])?.scrollIntoView(),60))};
+document.open();document.write(page.replace(/%K%/g,K).replace("%CSS%",()=>C.c).replace(/%J:([\w-]+\.js)%/g,(_,f)=>J[f]));document.close()})()</script></body></html>
