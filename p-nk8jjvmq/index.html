@@ -27,7 +27,7 @@ window.__go=()=>{delete window.__go;
  const see=i=>i.loading=="lazy"&&!url[i.dataset.s.split("?")[0]]?io.observe(i):put(i);
  new MutationObserver(L=>{for(const r of L)for(const n of r.addedNodes)if(n.nodeType==1){if(n.matches("img[data-s]"))see(n);n.querySelectorAll("img[data-s]").forEach(see)}}).observe(document,{childList:true,subtree:true});
  /* якорі гортають сторінку, а ключ лишається в адресі: її можна скопіювати й передати */
- addEventListener("click",e=>{const a=e.target.closest?.("a[href^='#']");if(!a||e.defaultPrevented)return;e.preventDefault();document.getElementById(a.getAttribute("href").slice(1))?.scrollIntoView({behavior:"smooth"})});
+ addEventListener("click",e=>{const a=e.target.closest?.("a[href^='#'],a[href^='?']");if(!a||e.defaultPrevented)return;let h=a.getAttribute("href");if(h[0]=="?"){const u=new URL(a.href);if(u.search!=location.search||!u.hash.includes("~"))return;h="#"+u.hash.split("~")[1]}e.preventDefault();document.getElementById(h.slice(1))?.scrollIntoView({behavior:"smooth"})});
  history.replaceState(null,"",location.pathname+location.search+"#"+K);
  if(m[2])addEventListener("load",()=>setTimeout(()=>document.getElementById(m[2])?.scrollIntoView(),60))};
 document.open();document.write(page.replace(/%K%/g,K).replace("%CSS%",()=>C.c).replace(/%J:([\w-]+\.js)%/g,(_,f)=>J[f]));document.close()})()</script></body></html>
