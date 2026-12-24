@@ -22,6 +22,7 @@ Object.defineProperty(HTMLImageElement.prototype,"src",{...S,set(v){v=String(v);
  this.__s=v;const u=url[v.split("?")[0]];if(u)return S.set.call(this,u);get(v).then(u=>{if(this.__s==v)S.set.call(this,u)},()=>this.dispatchEvent(new Event("error")))}});
 /* Код сторінки: модулі посилаються один на одного через blob-адреси, порядок задає збирач */
 const J={};for(const [n,c] of C.j)J[n]=blob(c.replace(/"\.\/([\w-]+\.js)"/g,(_,f)=>'"'+J[f]+'"'),"text/javascript");
+window.__M=n=>dec(C.f[n]).then(b=>import(blob(b,"text/javascript")));
 window.__go=()=>{delete window.__go;
  const put=i=>{const v=i.dataset.s;if(v&&i.__d!=v){i.__d=v;i.src=v}},io=new IntersectionObserver(L=>L.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);put(x.target)}}),{rootMargin:"500px"});
  const see=i=>i.loading=="lazy"&&!url[i.dataset.s.split("?")[0]]?io.observe(i):put(i);
